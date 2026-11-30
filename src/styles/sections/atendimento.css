@@ -1,0 +1,25 @@
+@layer sections {
+  /* Sem JS o fundo alternativo é aplicado direto na seção. Com JS, o fundo do
+     <body> é interpolado no scroll (src/js/motion/background.js). */
+  html:not(.js) [data-bg="alt"] { background: var(--c-bg-alt); }
+
+  /* 04 · Atendimento: composição invertida (texto à esquerda, imagem maior à direita) */
+  .atendimento-grid { row-gap: var(--space-6); align-items: center; }
+  .atendimento-text {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+  .atendimento-text .section-index { margin-bottom: 0; }
+  .atendimento-media { grid-column: 1 / -1; }
+
+  @media (width >= 48rem) {
+    .atendimento-text { grid-column: 1 / span 4; }
+    .atendimento-media { grid-column: 5 / -1; }
+  }
+  @media (width >= 64rem) {
+    .atendimento-text { grid-column: 1 / span 5; padding-bottom: 12%; }
+    .atendimento-media { grid-column: 7 / -1; }
+  }
+}

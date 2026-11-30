@@ -1,0 +1,54 @@
+/* Rodapé: dados legais + a marca em escala monumental, cortada pela borda. */
+@layer sections {
+  .footer {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--space-5);
+    font-size: var(--fs-small);
+    color: var(--c-on-dark-muted);
+  }
+  .footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--space-4) var(--space-6);
+    padding-bottom: var(--space-5);
+  }
+  .footer-legal { display: grid; gap: var(--space-1); }
+  .footer-credit { margin-left: auto; }
+  .back-to-top {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--c-line-dark);
+    border-radius: 50%;
+    color: var(--c-on-dark);
+    cursor: pointer;
+    transition: background-color var(--dur-base) var(--ease-out-expo), color var(--dur-base) var(--ease-out-expo);
+    .icon { rotate: -90deg; }
+    &:active { scale: 0.95; }
+  }
+  @media (hover: hover) {
+    .back-to-top:hover { background: var(--c-on-dark); color: var(--c-dark); }
+  }
+
+  /* SVG: escala com a largura e é cortado pela borda inferior */
+  .footer-mark {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    text {
+      font-family: var(--ff-display);
+      font-size: 380px;
+      letter-spacing: -0.04em;
+      fill: #2b2520;
+    }
+  }
+
+  @media (width < 48rem) {
+    .footer-credit { margin-left: 0; width: 100%; }
+    .footer { padding-bottom: 0; }
+  }
+}

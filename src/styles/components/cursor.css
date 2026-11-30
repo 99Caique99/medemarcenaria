@@ -1,0 +1,65 @@
+/* Cursor customizado: só com ponteiro fino e sem reduced-motion (o JS só cria
+   o elemento nessas condições). O cursor nativo continua visível: o customizado
+   é um acompanhamento, não um substituto. */
+@layer components {
+  .cursor {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 120;
+    pointer-events: none;
+  }
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .cursor-dot {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    background: var(--c-accent);
+  }
+  .cursor-ring {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border: 1px solid var(--c-accent);
+    transition:
+      width var(--dur-base) var(--ease-out-expo),
+      height var(--dur-base) var(--ease-out-expo),
+      margin var(--dur-base) var(--ease-out-expo),
+      background-color var(--dur-base) var(--ease-out-expo),
+      border-color var(--dur-base) var(--ease-out-expo);
+  }
+  .cursor-label {
+    font-family: var(--ff-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--c-bg);
+    opacity: 0;
+    transition: opacity var(--dur-fast) ease;
+  }
+
+  .cursor[data-state="link"] .cursor-ring {
+    width: 56px; height: 56px; margin: -28px 0 0 -28px;
+    background: var(--brand-gold);
+    border-color: var(--brand-gold);
+    mix-blend-mode: difference;
+  }
+  .cursor[data-state="link"] .cursor-dot { opacity: 0; }
+
+  .cursor:is([data-state="view"], [data-state="video"]) .cursor-ring {
+    width: 88px; height: 88px; margin: -44px 0 0 -44px;
+    background: var(--c-ink);
+    border-color: var(--c-ink);
+  }
+  .cursor:is([data-state="view"], [data-state="video"]) .cursor-label { opacity: 1; }
+  .cursor:is([data-state="view"], [data-state="video"]) .cursor-dot { opacity: 0; }
+  .cursor.is-hidden { opacity: 0; }
+}

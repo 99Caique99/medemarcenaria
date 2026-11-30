@@ -1,0 +1,47 @@
+/* 07 · Contato: o fechamento, em fundo escuro. */
+@layer sections {
+  .on-dark {
+    background: var(--c-dark);
+    color: var(--c-on-dark);
+  }
+
+  .contato { padding-bottom: var(--space-7); }
+  .contato-meta {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    margin-bottom: var(--space-5);
+    .label { color: var(--c-on-dark); }
+  }
+  .contato-title {
+    font-size: min(calc(var(--fs-mega) * 0.86), 14vw);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    max-width: 12ch;
+    .em { color: var(--c-accent-2); }
+  }
+  .contato-bottom {
+    row-gap: var(--space-5);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--c-line-dark);
+  }
+  .contato-lead {
+    grid-column: 1 / -1;
+    max-width: 40ch;
+    color: var(--c-on-dark-muted);
+  }
+  .contato-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  @media (width >= 64rem) {
+    .contato-lead { grid-column: 1 / span 5; }
+    .contato-actions { grid-column: 7 / -1; justify-content: flex-end; align-self: start; }
+  }
+  @media (width < 30rem) {
+    .contato-actions .btn { width: 100%; }
+  }
+}

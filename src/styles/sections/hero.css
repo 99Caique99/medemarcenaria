@@ -1,0 +1,171 @@
+/* 01 · Hero. No desktop a foto é uma "porta" à direita (clip-path) que se abre
+   até a tela inteira com a rolagem; uma cópia decorativa do título, clara,
+   vive dentro da porta, então as letras que ficam sobre a madeira mudam de cor. */
+@layer sections {
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+  }
+
+  .hero-inner {
+    display: grid;
+    gap: var(--space-5);
+    padding-top: calc(var(--header-h) + var(--space-5));
+    padding-bottom: var(--space-5);
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .hero-rule {
+    display: block;
+    width: clamp(2.5rem, 6vw, 5rem);
+    height: 1px;
+    background: var(--c-ink);
+  }
+  .hero-label { color: var(--c-ink); }
+
+  .hero-title {
+    font-size: min(var(--fs-mega), 17vw);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    text-wrap: initial;
+  }
+  .hero-line { display: block; }
+  .hero-title .em { color: var(--c-accent); }
+
+  .hero-bottom {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .hero-lead {
+    max-width: 34ch;
+    color: var(--c-ink-muted);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .scroll-cue {
+    gap: var(--space-3);
+    &::after { display: none; }
+  }
+  .scroll-cue-ruler {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 2.5rem;
+    overflow: hidden;
+    background: var(--c-line-strong);
+    span {
+      position: absolute;
+      inset: 0;
+      background: var(--c-ink);
+      transform: scaleY(0.3);
+      transform-origin: top;
+      animation: cue 2.4s var(--ease-in-out-quart) infinite;
+    }
+  }
+  @keyframes cue {
+    0% { transform: translateY(-100%) scaleY(0.3); }
+    100% { transform: translateY(330%) scaleY(0.3); }
+  }
+
+  /* Porta / janela da imagem */
+  .hero-window {
+    position: relative;
+    order: 2;
+    clip-path: inset(0 var(--gutter));
+    aspect-ratio: 4 / 5;
+    max-height: 78svh;
+    overflow: hidden;
+    background: var(--c-bg-alt);
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  }
+  /* Véu discreto: dá leitura ao título claro sobre a madeira e mascara o grão da foto */
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(31 27 23 / 0.35), rgb(31 27 23 / 0.1) 60%);
+  }
+  .hero-copy { display: none; }
+
+  @media (width >= 64rem) {
+    .hero {
+      display: block;
+      min-height: 100svh;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      grid-template-rows: auto 1fr auto;
+      gap: var(--space-4);
+      padding-bottom: var(--space-6);
+    }
+    .hero-title { align-self: end; max-width: 13ch; }
+    .hero-bottom {
+      grid-template-columns: minmax(0, 34ch) auto;
+      align-items: end;
+      gap: var(--space-6);
+      max-width: 52%;
+    }
+
+    .hero-window {
+      --wt: calc(var(--header-h) + var(--space-4));
+      --wr: var(--gutter);
+      --wb: var(--space-6);
+      --wl: 56%;
+      position: absolute;
+      inset: 0;
+      max-height: none;
+      aspect-ratio: auto;
+      z-index: 2;
+      pointer-events: none;
+      background: none;
+      clip-path: inset(var(--wt) var(--wr) var(--wb) var(--wl));
+    }
+    /* No desktop a caixa da foto tem a proporção do original (3:4) e cobre o
+       hero; o JS a reduz para caber na porta e a devolve a 1 ao abrir. */
+    .hero-media {
+      inset: auto;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 100svh * 0.75);
+      aspect-ratio: 3 / 4;
+      translate: -50% -50%;
+      background: var(--c-bg-alt);
+    }
+
+    /* Cópia decorativa (criada pelo JS) sobreposta exatamente ao título real */
+    .hero-copy {
+      display: grid;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      color: var(--c-bg);
+      pointer-events: none;
+      & > :not(.hero-title) { visibility: hidden; }
+      .hero-title .em { color: var(--brand-gold); }
+    }
+  }
+}
+
+/* Sem JS não existe a cópia clara do título: a porta fica atrás do texto. */
+@layer sections {
+  @media (width >= 64rem) {
+    html:not(.js) .hero-window { z-index: 0; --wl: 64%; }
+  }
+}

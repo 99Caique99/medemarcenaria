@@ -1,0 +1,49 @@
+@layer components {
+  .preloader { display: none; }
+
+  .is-loading {
+    overflow: hidden;
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: grid;
+      place-items: center;
+      background: var(--c-bg);
+    }
+  }
+  /* O preloader sai com clip-path (classe colocada pelo JS) */
+  .preloader.is-leaving {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    place-items: center;
+    background: var(--c-bg);
+  }
+
+  .preloader-inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    width: min(18rem, 70vw);
+  }
+  .preloader-logo { width: 4rem; height: auto; }
+  .preloader-ruler {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    background:
+      repeating-linear-gradient(90deg, var(--c-line-strong) 0 1px, transparent 1px 40px) bottom / 100% 12px no-repeat,
+      repeating-linear-gradient(90deg, var(--c-line) 0 1px, transparent 1px 8px) bottom / 100% 6px no-repeat;
+  }
+  .preloader-fill {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--c-ink);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+  }
+  .preloader-count { font-size: 0.8125rem; color: var(--c-ink-muted); }
+}

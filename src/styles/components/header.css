@@ -1,0 +1,105 @@
+@layer components {
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 80;
+    height: var(--header-h);
+    color: var(--c-ink);
+    transition:
+      translate var(--dur-base) var(--ease-out-expo),
+      background-color var(--dur-base) var(--ease-out-expo),
+      box-shadow var(--dur-base) var(--ease-out-expo);
+    &.is-scrolled {
+      background: var(--c-bg);
+      box-shadow: 0 1px 0 var(--c-line);
+    }
+    &.is-hidden { translate: 0 -100%; }
+    /* Nunca esconder com o foco dentro */
+    &:focus-within { translate: none; }
+  }
+
+  .site-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .brand {
+    display: block;
+    padding-block: 0.25rem;
+    img { width: auto; height: 3rem; }
+  }
+
+  .nav { display: none; }
+  @media (width >= 48rem) {
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 2.75rem);
+    }
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    /* Indicador de seção ativa: um tick de régua */
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0.35rem;
+      width: 1px;
+      height: 0.4rem;
+      background: var(--c-accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform var(--dur-base) var(--ease-out-expo);
+    }
+    &[aria-current="true"]::after { transform: scaleY(1); }
+  }
+
+  /* Botão do menu: 2 linhas que viram X */
+  .menu-btn {
+    position: relative;
+    display: grid;
+    place-content: center;
+    gap: 7px;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .menu-line {
+    display: block;
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+  .menu-btn[aria-expanded="true"] .menu-line:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-line:last-child { transform: translateY(-4px) rotate(-45deg); }
+  @media (width >= 48rem) { .menu-btn { display: none; } }
+
+  /* Barra de progresso de leitura (1px) */
+  .progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 85;
+    height: 1px;
+    pointer-events: none;
+    span {
+      display: block;
+      height: 100%;
+      background: var(--c-accent);
+      transform: scaleX(var(--progress, 0));
+      transform-origin: left;
+    }
+  }
+}

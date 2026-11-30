@@ -1,0 +1,57 @@
+@layer sections {
+  /* Títulos de seção (compartilhado) */
+  .title {
+    font-size: var(--fs-h2);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    .em { color: var(--c-accent); }
+  }
+  .title--xl { font-size: clamp(2.75rem, 1.4rem + 5.5vw, 7.5rem); }
+  .on-dark .title .em { color: var(--c-on-dark); }
+
+  .body-copy {
+    max-width: 38ch;
+    color: var(--c-ink-muted);
+    strong { color: var(--c-ink); font-weight: 600; }
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    align-items: center;
+  }
+  .section-index { display: block; margin-bottom: var(--space-3); }
+
+  /* 02 · Sobre: imagem em 5 colunas, texto deslocado para baixo */
+  .sobre-grid { row-gap: var(--space-6); }
+  .sobre-media, .sobre-text { grid-column: 1 / -1; }
+  .sobre-text {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+  .sobre-cota { display: none; }
+
+  @media (width >= 48rem) {
+    .sobre-media { grid-column: 1 / span 4; }
+    .sobre-text { grid-column: 5 / -1; padding-top: 30%; }
+  }
+  @media (width >= 64rem) {
+    .sobre-media { grid-column: 1 / span 5; grid-row: 1; }
+    .sobre-text { grid-column: 7 / span 5; grid-row: 1; padding-top: 38%; }
+    /* Cota ligando a borda da foto ao título: 1 coluna + 2 gutters */
+    .sobre-text { position: relative; }
+    .sobre-cota {
+      display: block;
+      position: relative;
+      height: 0;
+      margin-bottom: calc(var(--space-5) * -1);
+      .cota {
+        position: absolute;
+        top: calc(var(--fs-h2) * 0.42);
+        right: calc(100% + var(--space-3));
+        width: calc((100% - 4 * var(--gutter)) / 5 + 2 * var(--gutter) - 2 * var(--space-3));
+      }
+    }
+  }
+}

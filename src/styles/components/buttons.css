@@ -1,0 +1,150 @@
+@layer components {
+  /* ---------- Texto que rola (rótulo sobe, cópia idêntica entra por baixo) ----------
+     A cópia é conteúdo gerado com texto alternativo vazio: leitores de tela não a leem. */
+  .roll {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    line-height: 1.25;
+  }
+  .roll-text {
+    position: relative;
+    display: inline-block;
+    transition: transform var(--dur-base) var(--ease-out-expo);
+    &::after {
+      content: attr(data-text);
+      content: attr(data-text) / "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      white-space: nowrap;
+    }
+  }
+  @media (hover: hover) {
+    :is(a, button):hover .roll-text { transform: translateY(-100%); }
+  }
+  :is(a, button):focus-visible .roll-text { transform: translateY(-100%); }
+
+  .icon { width: 1.125rem; height: 1.125rem; flex: none; }
+
+  /* ---------- Botão (primário: tinta; preenchimento de madeira sobe no hover) ---------- */
+  .btn {
+    --btn-bg: var(--c-ink);
+    --btn-fg: var(--c-bg);
+    --btn-fill: var(--c-accent);
+    --btn-fill-fg: var(--c-bg);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.9rem 1.6rem;
+    border: 1px solid var(--btn-bg);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    transition:
+      color var(--dur-base) var(--ease-out-expo),
+      border-color var(--dur-base) var(--ease-out-expo),
+      scale var(--dur-fast) var(--ease-out-expo);
+    &:active { scale: 0.98; }
+  }
+  .btn-fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-fill);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path var(--dur-base) var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .btn:hover { color: var(--btn-fill-fg); border-color: var(--btn-fill); }
+    .btn:hover .btn-fill { clip-path: inset(0 0 0 0); }
+    .btn:hover .icon-arrow { transform: translateX(0.35rem); }
+  }
+  .btn:focus-visible { color: var(--btn-fill-fg); border-color: var(--btn-fill); }
+  .btn:focus-visible .btn-fill { clip-path: inset(0 0 0 0); }
+  .icon-arrow { transition: transform var(--dur-base) var(--ease-out-expo); }
+
+  .btn-sm { min-height: 2.75rem; padding: 0.6rem 1.1rem; font-size: 0.8125rem; }
+  .btn-lg {
+    min-height: 4rem;
+    padding: 1.1rem 2.25rem;
+    font-size: var(--fs-body);
+    .icon { width: 1.375rem; height: 1.375rem; }
+  }
+
+  /* Sobre o fundo escuro */
+  .btn-light {
+    --btn-bg: var(--c-on-dark);
+    --btn-fg: var(--c-dark);
+    --btn-fill: var(--c-bg);
+    --btn-fill-fg: var(--c-dark);
+  }
+  .btn-ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--c-on-dark);
+    --btn-fill: var(--c-on-dark);
+    --btn-fill-fg: var(--c-dark);
+    border-color: var(--c-line-dark);
+  }
+
+  /* ---------- Link secundário: hairline desenha da esquerda e recolhe pela direita ---------- */
+  .btn-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--c-ink);
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.45rem;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0.28);
+      transform-origin: right;
+      transition: transform var(--dur-base) var(--ease-out-expo);
+    }
+    &:active { scale: 0.98; }
+  }
+  @media (hover: hover) {
+    .btn-link:hover::after { transform: scaleX(1); transform-origin: left; }
+  }
+  .btn-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+  /* ---------- WhatsApp flutuante ---------- */
+  .whatsapp-float {
+    position: fixed;
+    right: var(--gutter);
+    bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--c-ink);
+    color: var(--c-bg);
+    border: 1px solid var(--c-line-dark);
+    transition: scale var(--dur-base) var(--ease-out-expo), background-color var(--dur-base) var(--ease-out-expo), translate var(--dur-base) var(--ease-out-expo), opacity var(--dur-base) var(--ease-out-expo);
+    .icon { width: 1.5rem; height: 1.5rem; }
+    &:active { scale: 0.95; }
+  }
+  @media (hover: hover) {
+    .whatsapp-float:hover { background: var(--c-accent); scale: 1.06; }
+  }
+  .js .whatsapp-float:not(.is-visible) { opacity: 0; translate: 0 1rem; pointer-events: none; }
+}
