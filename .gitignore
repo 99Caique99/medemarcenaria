@@ -1,6 +1,0 @@
-node_modules/
-dist/
-.cache/
-test-results/
-playwright-report/
-*.log
