@@ -6,12 +6,21 @@
 // Lê o HTML de build com JavaScript desligado (o que o navegador, o Google e
 // um leitor de tela recebem antes de qualquer animação) e extrai: textos
 // visíveis, headings em ordem, href/src/srcset/poster/alt/aria-label e as
-// <meta>/<link> do <head>. Elementos com aria-hidden="true" (numeração,
-// régua, cópias de marquee) e o conteúdo do widget Shapo ficam de fora.
-// No --check, só são aceitas diferenças técnicas permitidas pelo briefing
-// (§2.3/§2.4): srcset/sizes de derivados, rel="noopener noreferrer", etc.
+// <meta>/<link> do <head>. Ficam de fora: os acréscimos decorativos
+// (marcados com data-deco + aria-hidden: numeração, régua, cotas, preloader,
+// marca do rodapé) e o conteúdo do widget Shapo (de terceiros).
+// No --check, imagens são comparadas pela ORIGEM (nome-base, sem largura e
+// formato dos derivados) e só os acréscimos de ALLOWED são aceitos.
 import { readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
+
+// Acréscimos exigidos pelo próprio briefing (§10 acessibilidade, §6.5 vídeo,
+// §6.10 voltar ao topo). Nada além disso pode aparecer.
+const ALLOWED = {
+  text: ['Pular para o conteúdo'],
+  ariaLabels: ['Principal', 'Reproduzir vídeo', 'Voltar ao topo'],
+  links: ['#conteudo'],
+};
 
 const args = process.argv.slice(2);
 const check = args.includes('--check');
@@ -19,13 +28,14 @@ const file = args.find((a) => !a.startsWith('--')) ?? 'dist/index.html';
 const lockPath = new URL('../content-lock.json', import.meta.url);
 
 const html = await readFile(file, 'utf8');
+// CHROME_PATH=/opt/pw-browsers/chromium na nuvem; localmente usa o Chromium do Playwright.
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const page = await browser.newPage({ javaScriptEnabled: false });
 await page.setContent(html, { waitUntil: 'domcontentloaded' });
 
 const lock = await page.evaluate(() => {
   const norm = (s) => s.replace(/\s+/g, ' ').trim();
-  const skip = (el) => el.closest('[aria-hidden="true"], [id^="shapo-widget"] > *, script, style, noscript, template, svg');
+  const skip = (el) => el.closest('[data-deco], [id^="shapo-widget"] > *, script, style, noscript, template, svg');
 
   // Texto visível em ordem do documento, um item por nó de texto.
   const text = [];
@@ -43,7 +53,7 @@ const lock = await page.evaluate(() => {
   // Para srcset/derivados só interessa a ORIGEM (nome-base do arquivo, sem largura/formato).
   const base = (u) => u.replace(/^.*\//, '').replace(/-\d+\.(avif|webp|jpe?g|png)$/, '');
   const media = [
-    ...[...document.querySelectorAll('img')].map((i) => `img ${base(i.getAttribute('src'))} | alt: ${i.getAttribute('alt')}`),
+    ...[...document.querySelectorAll('img')].filter((i) => !skip(i)).map((i) => `img ${base(i.getAttribute('src'))} | alt: ${i.getAttribute('alt')}`),
     ...[...document.querySelectorAll('video')].map((v) => `video poster ${base(v.getAttribute('poster') ?? '')}`),
     ...[...document.querySelectorAll('video source')].map((s) => `video source ${s.getAttribute('src') ?? s.getAttribute('data-src')}`),
   ];
@@ -81,7 +91,9 @@ const ok = (label) => console.log(`✔ ${label}`);
 // O texto é comparado como sequência de palavras: quebrar um título em <span>
 // muda os nós, mas não pode mudar as palavras nem a ordem.
 const words = (arr) => arr.join(' ').replace(/ ([.,!?])/g, '$1').split(' ');
-const a = words(before.text), b = words(lock.text);
+const a = words(before.text), b = words(lock.text.filter((t) => !ALLOWED.text.includes(t)));
+const addedText = lock.text.filter((t) => ALLOWED.text.includes(t));
+if (addedText.length) console.log(`ℹ acréscimos permitidos (texto): ${addedText.join(' · ')}`);
 if (a.join(' ') === b.join(' ')) ok(`Texto visível idêntico (${a.length} palavras)`);
 else {
   let i = 0; while (a[i] === b[i]) i++;
@@ -94,7 +106,9 @@ seq('lang', 'lang do documento');
 
 const set = (k, label) => {
   const miss = [...new Set(before[k])].filter((x) => !lock[k].includes(x)).map((x) => `falta: ${x}`);
-  const extra = [...new Set(lock[k])].filter((x) => !before[k].includes(x)).map((x) => `novo:  ${x}`);
+  const allowed = [...new Set(lock[k])].filter((x) => !before[k].includes(x) && ALLOWED[k]?.includes(x));
+  if (allowed.length) console.log(`ℹ acréscimos permitidos (${k}): ${allowed.join(' · ')}`);
+  const extra = [...new Set(lock[k])].filter((x) => !before[k].includes(x) && !ALLOWED[k]?.includes(x)).map((x) => `novo:  ${x}`);
   miss.length || extra.length ? fail(label, [...miss, ...extra]) : ok(label);
 };
 set('head', 'Metadados do <head>');

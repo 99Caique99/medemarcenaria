@@ -1,11 +1,11 @@
 # MEDE Marcenaria — site
 
-Site estático (HTML + Tailwind v4 + JS vanilla + GSAP + three.js), gerado com Vite.
-Do "Sobre" até o rodapé, um armário planejado em 3D vai sendo montado conforme o visitante rola a página.
+Site estático (HTML + CSS com camadas + JS vanilla + GSAP + Lenis), gerado com Vite.
+Conceito "A medida exata": direção de arte, tokens e motion em [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Requisitos
 
-Node.js 20+ e o Google Chrome instalado (usado pelos testes).
+Node.js 20+ e o Google Chrome instalado (usado pelos testes). Na nuvem, use `CHROME_PATH=/opt/pw-browsers/chromium` antes dos comandos de teste.
 
 ## Comandos
 
@@ -22,7 +22,7 @@ npm run images       # regenera public/img a partir das imagens originais (só s
 Com o `preview` rodando:
 
 ```bash
-npm run test:text                         # texto visível idêntico ao original (baseline/)
+npm run test:content                      # content lock: texto, headings, links, alt, metas = original (content-lock.json)
 npm run test:qa                           # overflow 320→1920, erros de console, acessibilidade (axe)
 npm run test:shots -- docs/screenshots    # screenshots de página inteira 375/768/1280/1920
 node tests/record-motion.mjs docs         # GIFs do motion (desktop e mobile)
@@ -47,13 +47,15 @@ npx lighthouse http://localhost:4173/ --preset=desktop --view
 | O quê | Onde |
 |---|---|
 | Número/mensagem do WhatsApp, Instagram, domínio, URLs das imagens e do vídeo | `src/config.js` |
-| Cores, fontes, espaçamentos, sombras, durações e easings (tokens) | `@theme` em `src/styles/main.css` |
-| Componentes (botões, navbar, reveals) | `src/styles/components.css` |
-| Seções (hero, sobre, diferenciais, depoimentos, rodapé) | `src/styles/sections.css` |
-| Conteúdo | `index.html` |
-| Móvel 3D (peças, materiais, câmera, luzes, etapas) | `src/js/scene/stage.js` |
-| Seção que conduz cada etapa, coluna/faixa e fallbacks | `src/js/scene/index.js` + `src/styles/scene.css` |
-| Textura de madeira | `src/js/scene/wood.js` |
+| Cores, fontes, espaçamentos, durações e easings (tokens) | `src/styles/tokens.css` |
+| Fontes (arquivos em `public/fonts`) | `src/styles/fonts.css` |
+| Componentes (botões, header, menu, régua, preloader, cursor) | `src/styles/components/` |
+| Seções | `src/styles/sections/` (um arquivo por seção) |
+| Conteúdo | `index.html` (congelado em `content-lock.json`) |
+| Animações de scroll (reveals, parallax, hero, vídeo, fundo) | `src/js/motion/` |
+| Header, menu, vídeo, cursor, preloader, Shapo | `src/js/components/` |
+
+Grid de debug: em `npm run dev`, tecla **G**.
 
 ## Deploy
 
