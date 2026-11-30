@@ -34,7 +34,7 @@ export function initVideo() {
       else { userPaused = true; video.pause(); }
     });
   }
-  // O próprio quadro também alterna (o cursor mostra "play/pause")
+  // Clicar no próprio quadro também alterna
   video.addEventListener('click', () => btn?.click());
 
   new IntersectionObserver(([e]) => e.isIntersecting && load(), { rootMargin: '100% 0px' }).observe(video);

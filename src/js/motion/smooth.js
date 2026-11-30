@@ -1,22 +1,28 @@
-// Lenis sincronizado com o ScrollTrigger num único ticker (o do GSAP).
-// No toque a rolagem continua nativa (syncTouch: false). Desligado em reduced-motion.
+// Lenis (lerp 0.09, rolagem nativa no toque) no mesmo ticker do GSAP.
+// Âncoras internas rolam suave, descontando o header, e levam o foco ao destino.
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { state, reducedMotion, scrollToTarget } from '../state.js';
+import { state, scrollToTarget } from '../state.js';
 
 export function initSmooth() {
-  if (!reducedMotion()) {
-    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9, syncTouch: false, autoRaf: false });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-    state.lenis = lenis;
-    document.documentElement.classList.add('lenis');
-  }
+  const lenis = new Lenis({ lerp: 0.09, syncTouch: false, autoRaf: false });
+  const raf = (time) => lenis.raf(time * 1000);
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(raf);
+  gsap.ticker.lagSmoothing(0);
+  state.lenis = lenis;
+  document.documentElement.classList.add('lenis');
+  return () => {
+    gsap.ticker.remove(raf);
+    lenis.destroy();
+    state.lenis = null;
+    document.documentElement.classList.remove('lenis');
+  };
+}
 
-  // Âncoras internas: rolagem suave com compensação do header + foco no destino.
-  document.addEventListener('click', (e) => {
+export function initAnchors() {
+  const onClick = (e) => {
     const a = e.target.closest('a[href^="#"]');
     const id = a?.getAttribute('href');
     if (!id || id === '#' || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
@@ -27,10 +33,7 @@ export function initSmooth() {
     history.pushState(null, '', id);
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
-  });
-
-  document.querySelector('.back-to-top')?.addEventListener('click', () => {
-    scrollToTarget(0);
-    document.querySelector('.brand')?.focus({ preventScroll: true });
-  });
+  };
+  document.addEventListener('click', onClick);
+  return () => document.removeEventListener('click', onClick);
 }

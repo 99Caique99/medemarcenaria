@@ -1,7 +1,7 @@
 # MEDE Marcenaria — site
 
 Site estático (HTML + CSS com camadas + JS vanilla + GSAP + Lenis), gerado com Vite.
-Conceito "A medida exata": direção de arte, tokens e motion em [`docs/DESIGN.md`](docs/DESIGN.md).
+Conceito "Galeria" (luxo contido): direção de arte, tokens e motion em [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Requisitos
 
@@ -49,13 +49,11 @@ npx lighthouse http://localhost:4173/ --preset=desktop --view
 | Número/mensagem do WhatsApp, Instagram, domínio, URLs das imagens e do vídeo | `src/config.js` |
 | Cores, fontes, espaçamentos, durações e easings (tokens) | `src/styles/tokens.css` |
 | Fontes (arquivos em `public/fonts`) | `src/styles/fonts.css` |
-| Componentes (botões, header, menu, régua, preloader, cursor) | `src/styles/components/` |
+| Componentes (botões, header + menu, abertura) | `src/styles/components/` |
 | Seções | `src/styles/sections/` (um arquivo por seção) |
 | Conteúdo | `index.html` (congelado em `content-lock.json`) |
-| Animações de scroll (reveals, parallax, hero, vídeo, fundo) | `src/js/motion/` |
-| Header, menu, vídeo, cursor, preloader, Shapo | `src/js/components/` |
-
-Grid de debug: em `npm run dev`, tecla **G**.
+| Animações de scroll (linhas, imagens, parallax, palavras, fundo, hero, vídeo que expande) | `src/js/motion/` (um módulo por efeito, acionado por `data-*`) |
+| Header, menu, vídeo, Shapo | `src/js/components/` |
 
 ## Deploy
 

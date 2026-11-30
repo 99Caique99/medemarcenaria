@@ -65,3 +65,12 @@
     margin-top: var(--space-6);
   }
 }
+
+@layer sections {
+  /* Com motion no desktop: palco de uma tela, preso enquanto o quadro cresce. */
+  .media-expand.is-pinned {
+    height: 100svh;
+    align-items: center;
+    & .media-expand-frame { height: 100svh; }
+  }
+}

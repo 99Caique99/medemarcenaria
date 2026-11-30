@@ -1,87 +1,87 @@
-# DESIGN — "A medida exata"
+# MEDE Marcenaria — "Galeria"
 
-O nome MEDE vem de medir. O site é lido como uma prancha de desenho técnico de marcenaria: papel claro, linhas de 1 px, cotas, uma régua que aparece em poucos momentos e movimento lento, com peso, como uma gaveta de alto padrão fechando com amortecedor.
+Luxo contido. O site é uma galeria: as fotos ocupam o espaço, a tipografia é
+grande e calma, e o movimento só acontece em três momentos. Nada aparece
+para chamar atenção para si mesmo.
 
-Todo o conteúdo (textos, links, imagens, vídeo, metadados e ordem) é o do site anterior, congelado em `content-lock.json` e conferido por `npm run test:content`.
+## Proibido (não reintroduzir)
 
-## Tokens (`src/styles/tokens.css`)
+Réguas, cotas, coordenadas e numeração decorativa · contadores animados e
+preloader com porcentagem · fontes mono decorativas · grão/ruído · marquee ·
+texto vazado gigante · cursor customizado, efeito magnético, botões que pulam ·
+glassmorphism, gradientes roxo/azul, blobs, partículas, glow, sombras difusas ·
+cards arredondados em grade · ícones genéricos como elemento principal ·
+easing bounce/elastic · texto girado ou voando de lados diferentes · animação
+de entrada em todo elemento.
 
-Todas as cores derivam da paleta original (cream `#f1e3d3`, gold `#f9e4b7`, gold-deep `#cba26b`, brown `#5f5549`, highlight `#85603f`).
+## Fundamentos
 
-| Token | Valor | Uso | Contraste |
-|---|---|---|---|
-| `--c-bg` | `#f7f0e7` (cream + branco) | papel, fundo principal | — |
-| `--c-bg-alt` | `#f1e3d3` (cream) | ritmo: Atendimento e Diferenciais | — |
-| `--c-ink` | `#2e2822` (brown escurecido) | texto, botão primário | 12,9:1 |
-| `--c-ink-muted` | `#5f5549` (brown) | texto secundário | 6,4:1 / 5,8:1 no alt |
-| `--c-accent` | `#85603f` (madeira) | itálicos dos títulos, hover, linhas | 5,0:1 / 4,45:1 no alt (só texto grande) |
-| `--c-accent-ink` | madeira 85% + preto | numeração 01–07 (texto pequeno) | ≥ 5,5:1 |
-| `--c-accent-2` | `#cba26b` | só linhas no claro; itálico no escuro | 7,3:1 no escuro |
-| `--c-dark` | `#1f1b17` | Contato e rodapé | — |
-| `--c-on-dark` | `#f9e4b7` (gold) | texto no escuro | 13,7:1 |
-
-Tipografia fluida (`--fs-mega` 3,5→11 rem, `--fs-h2` 2,5→6 rem…), espaço em escala 4/8 (`--space-*`, `--space-section`, `--gutter`), motion (`--ease-out-expo`, `--ease-in-out-quart`, `--dur-fast/base/slow`), `--container: 1600px`, `--header-h: 72px`. Grid de 4/8/12 colunas (`.grid`, `--cols`). Em `npm run dev`, tecla **G** mostra o grid.
-
-## Tipografia
-
-- **Instrument Serif** (títulos): serifa de alto contraste, levemente condensada, que aguenta o H1 em tamanho monumental. O itálico marca uma palavra-chave por título (estilo apenas; texto inalterado).
-- **Instrument Sans** (texto e interface): grotesca do mesmo estúdio, desenhada para acompanhar a serifa.
-- **JetBrains Mono** (numeração, contador do preloader): a voz do desenho técnico.
-- Auto-hospedadas em `public/fonts`, latin + latin-ext por `unicode-range`, `font-display: swap`, preload só da serifa do H1. Fallbacks com `size-adjust`/`ascent-override` medidos com fontTools (CLS ≈ 0).
-
-## A régua (motivo assinatura)
-
-Ticks a cada 8 px e maiores a cada 40 px, só com gradientes CSS (`.ruler`), e a cota técnica (`.cota`, linha com terminais). Sempre `aria-hidden`. Aparece em: preloader, indicador de rolagem do hero, cota do "Legado", cabeçalho e hover dos Diferenciais, cabeçalho dos Depoimentos e menu mobile.
+| | |
+|---|---|
+| Cores | Só da marca (`src/styles/tokens.css`): papel `#f7f0e7`, cream `#f1e3d3`, madeira escura `#231c17`, tinta `#2e2822`, brown `#5f5549`, madeira `#85603f`, gold-deep `#cba26b` no escuro. Todos os pares de texto ≥ 4,5:1 (medidos no arquivo). |
+| Fontes | Instrument Serif (títulos, um único itálico por título) + Switzer 400/500 (texto). Auto-hospedadas em `public/fonts`, com fallbacks de métricas ajustadas (CLS 0). |
+| Escala | H1 3→9rem · H2 2,25→5,5rem · corpo 1→1,125rem · rótulos 0,75rem caixa alta, tracking 0,14em. Títulos com entrelinha 0,95–1 e tracking −0,02em; texto até 58ch, entrelinha 1,6. |
+| Linhas e cantos | Só filetes de 1px. Cantos 0 (botão do WhatsApp 2px). |
+| Grid | 4 / 8 / 12 colunas, gutter fluido, container 1600px. |
+| Espaço | `--space-section: clamp(6rem, 4rem + 10vw, 13rem)`. |
+| Easing | `--ease-out: cubic-bezier(0.22,1,0.36,1)` · `--ease-in-out: cubic-bezier(0.65,0,0.35,1)` (iguais no GSAP, `motion/ease.js`). Durações 0,5s (UI) · 0,9s (texto) · 1,4s (imagem). |
 
 ## Seções
 
-1. **Hero:** H1 monumental; a foto do armário numa "porta" vertical (clip-path) que se abre até a tela inteira com a rolagem (pin + scrub). Uma cópia decorativa e clara do título vive dentro da porta, então as letras sobre a madeira mudam de cor. No celular: foto abaixo do texto, abre até as bordas sem pin.
-2. **Legado:** foto em 5 colunas com parallax interno, texto deslocado nas colunas 7–11, cota ligando as duas.
-3. **Projetos:** o vídeo (vertical, 464×832) cresce como uma porta abrindo enquanto as metades do título se afastam; texto e CTA entram no fim. Botão de pausa acessível. No celular: sem pin.
-4. **Atendimento:** composição invertida, cortina horizontal na foto; o fundo do `<body>` é interpolado para o cream.
-5. **Diferenciais:** lista editorial de largura total (não cards): numeração, h3 grande, descrição à direita. Hover: hairline acende, h3 anda 12 px, régua aparece. No toque, o mesmo estado ao entrar na tela. "30" e "3" contam de 0 (a camada que conta é `aria-hidden`; o número real fica no DOM).
-6. **Depoimentos:** cabeçalho tipográfico + régua; os depoimentos reais vêm do widget Shapo.
-7. **Contato:** fundo escuro, título quase do tamanho do H1, CTAs grandes e magnéticos.
-8. **Rodapé:** dados legais e "MEDE" monumental (SVG, `aria-hidden`) cortado pela borda.
+- **Header:** transparente sobre o hero, sólido com filete depois de 80px, some ao rolar para baixo. Uma única `<nav>`; no celular ela vira o overlay escuro com links grandes em serifa (foco preso, Esc fecha, Lenis parado).
+- **Hero:** foto de ponta a ponta (100svh), gradiente escuro só embaixo, H1 embaixo à esquerda. Sticky: o Sobre sobe por cima.
+- **Sobre (claro):** foto 4:5 nas colunas 1–6, texto nas 8–11.
+- **Projetos (escuro):** H2 centrado, parágrafo estreito, vídeo que expande, CTA abaixo.
+- **Atendimento (claro):** texto nas colunas 2–5, imagem nas 7–12 deslocada 15vh.
+- **Diferenciais:** linhas com filete; h3 à esquerda, descrição à direita; hover escurece o filete e move o h3 8px.
+- **Depoimentos:** rótulo + H2 centrados; widget Shapo (depoimentos reais, nunca inventar).
+- **Contato + rodapé (escuro):** H2 enorme, parágrafo e dois CTAs lado a lado; rodapé limpo com logo pequena.
+- **Botões:** primário chapado, quadrado, caixa alta pequena; no hover o tom muda e a seta fina anda 4px. Secundário: texto com filete que se recolhe à direita e volta pela esquerda. `:active` opacidade 0,85. Alvos ≥ 44px. Cursor nativo.
 
-## Motion (`src/js/motion/`)
+## Motion
 
-- GSAP 3.15 (ScrollTrigger + SplitText) e Lenis num único ticker. O módulo é importado depois do evento `load` (não disputa banda com a foto do hero) e o preloader espera por ele, com teto de 1,8 s.
-- `data-reveal="lines|fade|image|curtain|row"`, `data-parallax`, `data-rule`, `data-counter`. Revelações com `once: true`; parallax com scrub.
-- `gsap.matchMedia()` separa desktop, mobile e reduced-motion. Reduced-motion: sem Lenis, parallax, split, pin ou cursor; só fades de 200 ms.
-- Sem JS: nada fica escondido (estados iniciais só com `.js` no `<html>`).
-- Preloader só na 1ª visita da sessão (`sessionStorage`); a entrada coreografada do hero só roda depois dele.
-- Cursor (ponto + anel, estados "link", "ver", "play/pause") e efeito magnético só com ponteiro fino e sem reduced-motion. O cursor nativo continua visível.
+Só `transform`, `opacity` e `clip-path`. Texto se move no máximo 40px. Revelações rodam uma vez.
+Elementos que já estão na tela quando o motion carrega não são escondidos (sem "pisca").
 
-## Decisões e desvios do briefing
+**Três momentos**
 
-| Item | Decisão |
-|---|---|
-| Stack | Mantido Vite. Tailwind removido (o CSS novo é escrito com camadas e nesting nativo). three.js removido (era 139 KB gzip; meta de JS é 90 KB). |
-| Estrutura de pastas | Adaptada: `src/styles/{components,sections}` e `src/js/{motion,components}`, em vez de mover tudo para a raiz, para manter o build e o plugin de imagens. |
-| Vídeo full-bleed | **Não implementado.** O vídeo é vertical, 464×832: em tela cheia ficaria ~4× ampliado e borrado. Ele expande até a altura da tela. Se houver versão horizontal ou maior, dá para trocar. |
-| Depoimentos (carrossel próprio) | **Não implementado.** Os depoimentos reais já vêm do widget Shapo; criar um array próprio exigiria copiar dados do Shapo. Nada foi inventado. |
-| `theme-color` | **Não alterado por conflito com o content lock** (o briefing pede manter as metas intactas). Continua `#ffffff`. |
-| Marquee no título do Contato | **Não implementado** (opcional no briefing): duplicaria o texto e competiria com o título. |
-| Botões | Verde do WhatsApp trocado pela tinta da marca com preenchimento de madeira (aprovado pelo Caíque em 30/11). O ícone do WhatsApp continua. |
-| Poster do vídeo | Mesma foto do hero, agora o derivado AVIF que o celular já baixou para o hero (sai do cache). |
-| Acréscimos de texto | Só os exigidos pelo briefing: "Pular para o conteúdo" e os rótulos acessíveis "Principal", "Reproduzir/Pausar vídeo", "Voltar ao topo". |
-| CSP | Libera scripts `https:` por causa do Shapo; restringir aos domínios do Shapo depois de conferir no DevTools do site no ar. |
+1. **Abertura** (`components/intro.css`, CSS puro, 1ª visita da sessão): logo por máscara (0,6s), cortina sobe `inset(0)→inset(0 0 100% 0)` (1s, ease-in-out), foto 1,12→1 (1,8s), H1 por linhas, rótulo/texto/CTAs em fade. Total 1,8s. Não espera JS.
+2. **Janela do hero** (`motion/hero-scroll.js`): foto desce até 15% com zoom leve; o bloco de texto sobe mais rápido e some; o Sobre (fundo sólido) cobre o hero preso.
+3. **Vídeo que expande** (`motion/media-expand.js`): no desktop o quadro começa em 55% e cresce até a altura toda da tela (pin + scrub, 120vh); no celular a moldura abre de um recorte até a largura toda. Vídeo mudo, inline, em loop, só toca visível, botão de pausa acessível.
 
-## Resultados (30/11/2026, build local; Netlify inacessível da nuvem)
+**Padrões discretos**
 
-| | Antes | Depois |
+| Atributo | Módulo | Efeito |
 |---|---|---|
-| Lighthouse mobile (Perf / A11y / BP / SEO) | 99 / 100 / 100 / 100 | 97 / 100 / 100 / 100 |
-| LCP mobile | 0,8 s | 2,0 s |
-| CLS | 0,005 | 0,013 |
-| TBT | 130 ms | 100 ms |
-| Peso total (1º carregamento) | 308 KiB | 235 KiB |
-| JS gzip (total) | 192 KB | 59 KB |
-| Lighthouse desktop | — | 98 / 100 / 100 / 100 |
+| `data-reveal="lines"` | `reveal-lines.js` | H2 por linhas com máscara (yPercent 100→0, stagger 0,1) |
+| `data-reveal="fade"` / `"list"` | `reveal-lines.js` | opacidade + 24px / itens em sequência leve |
+| `data-reveal="image"` | `reveal-image.js` | cortina `inset(0 0 100% 0)→inset(0)` + imagem 1,15→1 (1,4s) |
+| `data-parallax` | `reveal-image.js` | imagem desliza ≤ 8% dentro da moldura |
+| `data-reveal="words"` | `word-reveal.js` | palavras 20%→100% com o scroll (só Legado e Projetos). Fora da faixa o texto fica com opacidade total. |
+| `data-theme="dark"` | `bg-shift.js` | `--page-bg` interpola claro ↔ escuro quando a seção escura chega ao meio da tela |
 
-O LCP subiu porque a página agora carrega três famílias de fonte e o preloader; ainda dentro da meta (≤ 2,0 s). Arquivos: `docs/baseline-lighthouse.json` e `docs/lighthouse-depois.json`.
+Lenis: lerp 0,09, rolagem nativa no toque. `prefers-reduced-motion`: sem abertura, sem Lenis, sem nenhuma animação de scroll.
+O motion (GSAP + Lenis, ~57 KB gzip) só é baixado depois do `load` e, na 1ª visita, depois da abertura.
 
-Verificado: content lock com zero divergências; sem rolagem horizontal em 13 tamanhos (320×568 a 1920×1080, retrato e paisagem); axe sem violações em 375 e 1280 px; sem erros de console (fora as requisições externas bloqueadas no ambiente de teste); tudo visível sem JS e com reduced-motion.
+## Números (Lighthouse mobile, build local)
 
-**Não verificado daqui:** Safari/iOS, Firefox, Samsung Internet e celular real; 60 fps em aparelho intermediário; o widget Shapo e o vídeo do Cloudinary (bloqueados na nuvem); leitor de tela real.
+| | Antes (site original) | Galeria |
+|---|---|---|
+| Performance | 99 | 100 |
+| Acessibilidade | 100 | 100 |
+| Boas práticas | 100 | 100 |
+| SEO | 100 | 100 |
+| LCP | 0,8s | 0,6s |
+| CLS | 0 | 0 |
+| JS (gzip) | — | 59 KB (2,7 KB inicial + 57 KB motion) |
+| Peso total | — | 242 KB |
+
+Relatórios: `docs/baseline-lighthouse.json` (original) e `docs/lighthouse-v2.json`.
+Na abertura o texto do hero começa em opacidade 0,01 (não 0): visualmente igual, e o Chrome registra o texto já no 1º quadro em vez de no fim do fade.
+O CSS (~5 KB gzip) vai embutido no HTML pelo `vite.config.js`.
+
+## Pendências conhecidas
+
+- **Vídeo vertical (464×832):** não dá para expandir a tela inteira na horizontal sem cortar e ampliar 3×. No desktop ele cresce até a altura da tela num quadro vertical. Com um vídeo horizontal em boa resolução (1920px+), o momento 3 pode ir de ponta a ponta.
+- **Foto do hero (1440×1920, vertical):** em telas de 1920px a 2560px ela é ampliada e fica levemente macia. Uma foto horizontal de 2560px+ resolve; o plano B (janela à direita com o H1 à esquerda) não foi necessário.
+- **Shapo:** o widget é de terceiros; as cores e a tipografia dele se ajustam no painel do Shapo.

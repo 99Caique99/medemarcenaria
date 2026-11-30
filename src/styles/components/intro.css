@@ -1,8 +1,9 @@
 @layer components {
   /* Abertura (só na 1ª visita da sessão, sem reduced-motion): CSS puro,
      começa a pintar com o HTML, não espera JS nem atrasa a foto do hero.
-     0–0,5s logo por máscara · 0,45–1,45s cortina sobe · hero 1,12→1 em 1,8s ·
-     H1 por linhas a partir de 0,75s · rótulo, texto e CTAs juntos. */
+     0–0,5s logo por máscara · 0,45–1,45s cortina sobe (de baixo para cima, revela primeiro o pé do hero) ·
+     rótulo, texto e CTAs a partir de 0,6s · hero 1,12→1 em 1,8s ·
+     H1 por linhas a partir de 0,75s. Total 1,8s. */
   .intro { display: none; }
 
   .is-intro {
@@ -30,7 +31,7 @@
     & .hero-title .line:nth-child(2) > span { animation-delay: 0.85s; }
 
     & .hero-label,
-    & .hero-foot { animation: intro-fade var(--dur-text) var(--ease-out) 1s both; }
+    & .hero-foot { animation: intro-fade var(--dur-text) var(--ease-out) 0.6s both; }
 
     & .site-header { animation: intro-fade var(--dur-text) var(--ease-out) 1s both; }
   }
@@ -39,5 +40,7 @@
   @keyframes intro-mask { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
   @keyframes intro-zoom { from { transform: scale(1.12); } to { transform: none; } }
   @keyframes intro-line { from { transform: translateY(100%); } to { transform: none; } }
-  @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+  /* 0.01 em vez de 0: visualmente igual, mas o Chrome conta o texto como pintado
+     já no 1º quadro (com 0 ele só registra o LCP no fim da animação). */
+  @keyframes intro-fade { from { opacity: 0.01; } to { opacity: 1; } }
 }

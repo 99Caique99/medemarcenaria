@@ -149,7 +149,7 @@
       overflow: hidden;
       width: 100%;
       min-height: 0;
-      padding-block: var(--space-2);
+      padding: var(--space-2) 0;
       border-top: 1px solid var(--c-line-dark);
       font-family: var(--ff-display);
       font-size: clamp(2.75rem, 1.5rem + 7vw, 4.5rem);

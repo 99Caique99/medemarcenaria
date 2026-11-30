@@ -3,7 +3,7 @@
   .contato-label { color: var(--c-on-dark-muted); margin-bottom: var(--space-5); }
 
   .contato-title {
-    font-size: var(--fs-h1);
+    font-size: min(var(--fs-h1), 18svh);
     line-height: 0.95;
     max-width: 12ch;
     & .em { color: var(--c-on-dark-accent); }

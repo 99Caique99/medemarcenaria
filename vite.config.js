@@ -90,11 +90,37 @@ function medeHtml() {
   };
 }
 
+// O CSS inteiro tem ~5 KB gzip: vai embutido no HTML. Sem a requisição que
+// bloqueia a renderização, o primeiro quadro (abertura + foto do hero) sai uma
+// ida e volta de rede mais cedo.
+function inlineCss() {
+  return {
+    name: 'mede-inline-css',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        if (!bundle) return html;
+        for (const [file, chunk] of Object.entries(bundle)) {
+          if (!file.endsWith('.css') || chunk.type !== 'asset') continue;
+          const tag = new RegExp(`<link rel="stylesheet"[^>]*href="[^"]*${file.replace(/[.]/g, '\\.')}"[^>]*>`);
+          if (!tag.test(html)) continue;
+          // url(../fonts/…) era relativo a assets/; no HTML passa a ser ./fonts/…
+          html = html.replace(tag, () => `<style>${String(chunk.source).replaceAll('url(../', 'url(./')}</style>`);
+          delete bundle[file];
+        }
+        return html;
+      },
+    },
+  };
+}
+
 // base relativa: o mesmo build funciona na raiz de um domínio ou numa subpasta
 // (ex.: GitHub Pages em /medemarcenaria/).
 export default defineConfig({
   base: './',
-  plugins: [medeHtml()],
+  plugins: [medeHtml(), inlineCss()],
   build: { target: ['es2022', 'safari16'], cssMinify: 'lightningcss', assetsInlineLimit: 0 },
   css: { transformer: 'lightningcss', lightningcss: { targets: { safari: (16 << 16) | (4 << 8), chrome: 111 << 16, firefox: 115 << 16 } } },
 });

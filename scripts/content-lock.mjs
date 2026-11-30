@@ -7,8 +7,7 @@
 // um leitor de tela recebem antes de qualquer animação) e extrai: textos
 // visíveis, headings em ordem, href/src/srcset/poster/alt/aria-label e as
 // <meta>/<link> do <head>. Ficam de fora: os acréscimos decorativos
-// (marcados com data-deco + aria-hidden: numeração, régua, cotas, preloader,
-// marca do rodapé) e o conteúdo do widget Shapo (de terceiros).
+// (marcados com data-deco + aria-hidden: a logo da abertura e a do rodapé) e o conteúdo do widget Shapo (de terceiros).
 // No --check, imagens são comparadas pela ORIGEM (nome-base, sem largura e
 // formato dos derivados) e só os acréscimos de ALLOWED são aceitos.
 import { readFile, writeFile } from 'node:fs/promises';
