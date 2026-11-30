@@ -4,7 +4,6 @@
 //   data-reveal="image"   cortina de baixo para cima + imagem interna 1.25 → 1
 //   data-reveal="curtain" cortina horizontal + imagem interna 1.25 → 1
 //   data-reveal="row"     linha dos diferenciais (no toque, ganha .is-active em viewport)
-//   data-rule             régua/cota que se desenha
 // Revelações rodam uma vez só (once: true).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -50,14 +49,6 @@ export function initReveals({ touch }) {
       ScrollTrigger.create({ trigger: el, start: 'top 60%', end: 'bottom 40%', toggleClass: 'is-active' });
     }
   });
-
-  $$('[data-rule]').filter((el) => !el.closest('.hero')).forEach((el) => {
-    const vertical = el.classList.contains('ruler--v');
-    gsap.fromTo(el, vertical ? { scaleY: 0 } : { scaleX: 0 }, {
-      scaleX: 1, scaleY: 1, duration: 1.6, ease: 'expo.inOut',
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-    });
-  });
 }
 
 // Reduced motion: nada se desloca; só fades curtos (≤ 200ms).
@@ -65,6 +56,5 @@ export function revealsReduced() {
   $$('[data-reveal="lines"]').forEach((el) => el.classList.add('is-split'));
   const els = $$('[data-reveal]');
   gsap.set(els, { clipPath: 'none' });
-  gsap.set('[data-rule]', { scaleX: 1, scaleY: 1 });
   els.forEach((el) => gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', once: true } }));
 }

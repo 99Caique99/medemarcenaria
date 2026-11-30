@@ -13,7 +13,6 @@
     .depoimentos-meta { grid-column: 1 / span 3; padding-top: 1.2em; }
     .depoimentos-head .title { grid-column: 4 / -1; }
   }
-  .depoimentos-ruler { margin-block: var(--space-6) var(--space-5); }
 
   .shapo-slot {
     min-height: 22rem;

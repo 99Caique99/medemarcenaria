@@ -21,12 +21,6 @@
     align-items: center;
     gap: var(--space-3);
   }
-  .hero-rule {
-    display: block;
-    width: clamp(2.5rem, 6vw, 5rem);
-    height: 1px;
-    background: var(--c-ink);
-  }
   .hero-label { color: var(--c-ink); }
 
   .hero-title {
@@ -56,26 +50,6 @@
   .scroll-cue {
     gap: var(--space-3);
     &::after { display: none; }
-  }
-  .scroll-cue-ruler {
-    position: relative;
-    display: block;
-    width: 1px;
-    height: 2.5rem;
-    overflow: hidden;
-    background: var(--c-line-strong);
-    span {
-      position: absolute;
-      inset: 0;
-      background: var(--c-ink);
-      transform: scaleY(0.3);
-      transform-origin: top;
-      animation: cue 2.4s var(--ease-in-out-quart) infinite;
-    }
-  }
-  @keyframes cue {
-    0% { transform: translateY(-100%) scaleY(0.3); }
-    100% { transform: translateY(330%) scaleY(0.3); }
   }
 
   /* Porta / janela da imagem */

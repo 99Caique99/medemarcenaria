@@ -30,7 +30,6 @@
     gap: var(--space-5);
     align-content: start;
   }
-  .sobre-cota { display: none; }
 
   @media (width >= 48rem) {
     .sobre-media { grid-column: 1 / span 4; }
@@ -39,19 +38,5 @@
   @media (width >= 64rem) {
     .sobre-media { grid-column: 1 / span 5; grid-row: 1; }
     .sobre-text { grid-column: 7 / span 5; grid-row: 1; padding-top: 38%; }
-    /* Cota ligando a borda da foto ao título: 1 coluna + 2 gutters */
-    .sobre-text { position: relative; }
-    .sobre-cota {
-      display: block;
-      position: relative;
-      height: 0;
-      margin-bottom: calc(var(--space-5) * -1);
-      .cota {
-        position: absolute;
-        top: calc(var(--fs-h2) * 0.42);
-        right: calc(100% + var(--space-3));
-        width: calc((100% - 4 * var(--gutter)) / 5 + 2 * var(--gutter) - 2 * var(--space-3));
-      }
-    }
   }
 }

@@ -7,7 +7,6 @@ import { initSmooth } from './smooth.js';
 import { initChrome } from './chrome.js';
 import { initReveals, revealsReduced } from './reveal.js';
 import { initParallax } from './parallax.js';
-import { initCounters } from './counter.js';
 import { initBackground } from './background.js';
 import { heroDesktop, heroMobile, heroReduced } from './hero.js';
 import { projetosDesktop } from './projetos.js';
@@ -43,7 +42,6 @@ export async function initMotion({ ready }) {
       if (mobile) cleanup = heroMobile(play);
       initReveals({ touch: mobile });
       initParallax();
-      initCounters();
       initBackground();
       return cleanup;
     },

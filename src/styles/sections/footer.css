@@ -33,20 +33,6 @@
     .back-to-top:hover { background: var(--c-on-dark); color: var(--c-dark); }
   }
 
-  /* SVG: escala com a largura e é cortado pela borda inferior */
-  .footer-mark {
-    display: block;
-    width: 100%;
-    height: auto;
-    user-select: none;
-    text {
-      font-family: var(--ff-display);
-      font-size: 380px;
-      letter-spacing: -0.04em;
-      fill: #2b2520;
-    }
-  }
-
   @media (width < 48rem) {
     .footer-credit { margin-left: 0; width: 100%; }
     .footer { padding-bottom: 0; }

@@ -1,14 +1,6 @@
-/* 05 · Diferenciais: lista editorial de largura total, não cards. */
+/* Diferenciais: lista editorial de largura total, não cards. */
 @layer sections {
   .diferenciais { padding-top: 0; }
-  .diferenciais-head {
-    display: flex;
-    align-items: end;
-    gap: var(--space-3);
-    margin-bottom: var(--space-5);
-    .ruler { flex: 1; }
-  }
-
   .diferenciais-list {
     container-type: inline-size;
     list-style: none;
@@ -19,7 +11,7 @@
   .diferencial {
     position: relative;
     display: grid;
-    grid-template-columns: 2.5rem 1fr;
+    grid-template-columns: 1fr;
     gap: var(--space-2) var(--space-3);
     padding-block: var(--space-5);
     border-top: 1px solid var(--c-line-strong);
@@ -36,7 +28,6 @@
       transition: transform var(--dur-slow) var(--ease-out-expo);
     }
   }
-  .diferencial-num { padding-top: 0.6em; }
   .diferencial-title {
     font-size: var(--fs-h3);
     line-height: 1;
@@ -44,30 +35,18 @@
     transition: transform var(--dur-base) var(--ease-out-expo), color var(--dur-base) var(--ease-out-expo);
   }
   .diferencial-copy {
-    grid-column: 2;
     max-width: 36ch;
     color: var(--c-ink-muted);
-  }
-  .diferencial-ticks {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 7.5rem;
-    --tick: var(--c-accent);
-    opacity: 0;
-    transform: scaleX(0.4);
-    transform-origin: left;
-    transition: opacity var(--dur-base) var(--ease-out-expo), transform var(--dur-slow) var(--ease-out-expo);
   }
 
   @container (width >= 48rem) {
     .diferencial {
-      grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 22rem);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
       align-items: start;
       gap: var(--space-5);
       padding-block: var(--space-6);
     }
-    .diferencial-copy { grid-column: 3; padding-top: 0.4em; }
+    .diferencial-copy { padding-top: 0.4em; }
   }
 
   /* Estado ativo: hover no desktop; no toque, ao entrar na viewport (.is-active via JS) */
@@ -75,19 +54,11 @@
   .diferencial:focus-within {
     &::before { transform: scaleX(1); }
     .diferencial-title { transform: translateX(12px); }
-    .diferencial-ticks { opacity: 1; transform: none; }
   }
   @media (hover: hover) {
     .diferencial:hover {
       &::before { transform: scaleX(1); }
       .diferencial-title { transform: translateX(12px); color: var(--c-accent); }
-      .diferencial-ticks { opacity: 1; transform: none; }
     }
   }
-
-  /* Contador: o número real fica no DOM o tempo todo; a contagem é uma camada aria-hidden por cima */
-  [data-counter] { position: relative; display: inline-block; font-variant-numeric: tabular-nums; }
-  .counter-anim { position: absolute; inset: 0 auto auto 0; }
-  .is-counting { color: transparent; }
-  .is-counting .counter-anim { color: var(--c-ink); }
 }

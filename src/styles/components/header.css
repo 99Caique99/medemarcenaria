@@ -86,20 +86,4 @@
   .menu-btn[aria-expanded="true"] .menu-line:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-btn[aria-expanded="true"] .menu-line:last-child { transform: translateY(-4px) rotate(-45deg); }
   @media (width >= 48rem) { .menu-btn { display: none; } }
-
-  /* Barra de progresso de leitura (1px) */
-  .progress {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 85;
-    height: 1px;
-    pointer-events: none;
-    span {
-      display: block;
-      height: 100%;
-      background: var(--c-accent);
-      transform: scaleX(var(--progress, 0));
-      transform-origin: left;
-    }
-  }
 }

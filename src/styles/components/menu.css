@@ -21,13 +21,6 @@
   }
   @media (width >= 48rem) { .mobile-menu { display: none; } }
 
-  .mobile-menu-ruler {
-    position: absolute;
-    top: var(--header-h);
-    bottom: 0;
-    right: var(--gutter);
-  }
-
   .mobile-menu-nav {
     display: grid;
     gap: var(--space-3);
@@ -52,8 +45,7 @@
     transform: translateY(110%);
     transition: transform var(--dur-slow) var(--ease-out-expo);
   }
-  .mobile-link .index { transform: translateY(110%); transition: transform var(--dur-slow) var(--ease-out-expo); }
-  .mobile-menu.is-open :is(.mobile-link-text, .mobile-link .index) {
+  .mobile-menu.is-open .mobile-link-text {
     transform: none;
     transition-delay: calc(250ms + var(--i, 0) * 80ms);
   }

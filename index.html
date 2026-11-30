@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>MEDE Marcenaria | Design & Excelência</title>
-    <!-- .js: estados iniciais das animações. .is-loading: preloader só na 1ª visita da sessão e sem reduced-motion. -->
-    <script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('mede-visited')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('is-loading')}catch(e){}})(document.documentElement)</script>
+    <!-- .js: estados iniciais das animações (sem JS tudo fica visível) -->
+    <script>document.documentElement.classList.add('js')</script>
     <!-- @seo -->
     {{HERO_PRELOAD}}
     <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,15 +30,6 @@
 
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Preloader: só existe visualmente com html.is-loading (1ª visita, com JS, sem reduced-motion) -->
-    <div class="preloader" aria-hidden="true" data-deco>
-        <div class="preloader-inner">
-            <img src="img/logo-140.avif" alt="" width="140" height="127" class="preloader-logo">
-            <div class="preloader-ruler"><span class="preloader-fill"></span></div>
-            <span class="preloader-count index">000</span>
-        </div>
-    </div>
-
     <header class="site-header" id="navbar">
         <div class="container site-header-inner">
             <a href="#inicio" class="brand">
@@ -46,11 +37,11 @@
             </a>
 
             <nav class="nav" aria-label="Principal">
-                <a href="#inicio" class="nav-link" data-section="inicio"><span class="roll"><span class="roll-text" data-text="Início">Início</span></span></a>
-                <a href="#sobre" class="nav-link" data-section="sobre"><span class="roll"><span class="roll-text" data-text="Conheça-nos">Conheça-nos</span></span></a>
-                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-magnetic>
+                <a href="#inicio" class="nav-link" data-section="inicio"><span>Início</span></a>
+                <a href="#sobre" class="nav-link" data-section="sobre"><span>Conheça-nos</span></a>
+                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                     <span class="btn-fill" aria-hidden="true"></span>
-                    <span class="roll"><span class="roll-text" data-text="Orçamento">Orçamento</span></span>
+                    <span>Orçamento</span>
                 </a>
             </nav>
 
@@ -62,11 +53,10 @@
     </header>
 
     <div id="mobile-menu" inert class="mobile-menu">
-        <div class="mobile-menu-ruler ruler ruler--v" aria-hidden="true" data-deco></div>
         <nav class="mobile-menu-nav">
-            <a href="#inicio" class="mobile-link"><span class="index" aria-hidden="true" data-deco>01</span><span class="mobile-link-text">Início</span></a>
-            <a href="#sobre" class="mobile-link"><span class="index" aria-hidden="true" data-deco>02</span><span class="mobile-link-text">Conheça-nos</span></a>
-            <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="mobile-link"><span class="index" aria-hidden="true" data-deco>03</span><span class="mobile-link-text">Orçamento</span></a>
+            <a href="#inicio" class="mobile-link"><span class="mobile-link-text">Início</span></a>
+            <a href="#sobre" class="mobile-link"><span class="mobile-link-text">Conheça-nos</span></a>
+            <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="mobile-link"><span class="mobile-link-text">Orçamento</span></a>
         </nav>
     </div>
 
@@ -82,8 +72,6 @@
 
     <div class="container hero-inner">
         <div class="hero-top">
-            <span class="index" aria-hidden="true" data-deco>01</span>
-            <span class="hero-rule" aria-hidden="true" data-deco data-rule></span>
             <p class="label hero-label" data-hero="label">Design Sob Medida</p>
         </div>
 
@@ -98,14 +86,13 @@
             </p>
 
             <div class="hero-actions" data-hero="actions">
-                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-magnetic>
+                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                     <span class="btn-fill" aria-hidden="true"></span>
                     <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-                    <span class="roll"><span class="roll-text" data-text="Faça seu orçamento">Faça seu orçamento</span></span>
+                    <span>Faça seu orçamento</span>
                 </a>
                 <a href="#sobre" class="btn-link scroll-cue">
-                    <span class="roll"><span class="roll-text" data-text="Descubra">Descubra</span></span>
-                    <span class="scroll-cue-ruler" aria-hidden="true" data-deco><span></span></span>
+                    <span>Descubra</span>
                 </a>
             </div>
         </div>
@@ -116,7 +103,6 @@
 <section id="sobre" class="section sobre" aria-labelledby="sobre-title" data-bg="bg">
     <div class="container grid sobre-grid">
         <div class="sobre-media">
-            <span class="index section-index" aria-hidden="true" data-deco>02</span>
             <div class="frame frame--tall" data-reveal="image">
                 <div class="frame-inner" data-parallax="0.12">
                     <mede-img key="sobre1" alt="Consultoria Exclusiva" sizes="(min-width: 64rem) 36vw, 100vw"></mede-img>
@@ -125,7 +111,6 @@
         </div>
 
         <div class="sobre-text">
-            <div class="sobre-cota" aria-hidden="true" data-deco><div class="cota" data-rule></div></div>
             <h2 class="title" id="sobre-title" data-reveal="lines">
                 Legado de <br><span class="em">Excelência</span>
             </h2>
@@ -135,7 +120,7 @@
             <div class="actions" data-reveal="fade">
                 <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn-link">
                     <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-                    <span class="roll"><span class="roll-text" data-text="Faça seu orçamento">Faça seu orçamento</span></span>
+                    <span>Faça seu orçamento</span>
                 </a>
             </div>
         </div>
@@ -145,7 +130,6 @@
 <!-- 03 · PROJETOS (vídeo) -->
 <section id="projetos" class="projetos" aria-labelledby="projetos-title" data-bg="bg">
     <div class="projetos-stage" data-projetos>
-        <span class="index section-index projetos-index" aria-hidden="true" data-deco>03</span>
 
         <h2 class="projetos-title" id="projetos-title">
             <span class="projetos-half projetos-half--l">Projetos que</span> <br><span class="projetos-half projetos-half--r em">Contam Histórias</span>
@@ -156,9 +140,9 @@
                 Nossos mobiliários retratam a <strong>sua história, sua personalidade.</strong> Você tem parte em todos os processos, cada linha e medida é <strong>pensada para você.</strong>
             </p>
             <div class="actions">
-                <a href="#contato" class="btn btn-primary" data-magnetic>
+                <a href="#contato" class="btn btn-primary">
                     <span class="btn-fill" aria-hidden="true"></span>
-                    <span class="roll"><span class="roll-text" data-text="Iniciar meu Projeto">Iniciar meu Projeto</span></span>
+                    <span>Iniciar meu Projeto</span>
                     <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
                 </a>
             </div>
@@ -180,7 +164,6 @@
 <section id="atendimento" class="section atendimento" aria-labelledby="atendimento-title" data-bg="alt">
     <div class="container grid atendimento-grid">
         <div class="atendimento-text">
-            <span class="index section-index" aria-hidden="true" data-deco>04</span>
             <h2 class="title" id="atendimento-title" data-reveal="lines">
                 Vamos Realizar <br><span class="em">Seu Sonho?</span>
             </h2>
@@ -189,10 +172,10 @@
                 Com atendimento <strong>exclusivo</strong> do início ao fim.
             </p>
             <div class="actions" data-reveal="fade">
-                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-magnetic>
+                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                     <span class="btn-fill" aria-hidden="true"></span>
                     <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-                    <span class="roll"><span class="roll-text" data-text="Faça seu orçamento">Faça seu orçamento</span></span>
+                    <span>Faça seu orçamento</span>
                 </a>
             </div>
         </div>
@@ -210,42 +193,30 @@
 <!-- 05 · DIFERENCIAIS -->
 <section id="diferenciais" class="section diferenciais" data-bg="alt">
     <div class="container">
-        <div class="diferenciais-head" aria-hidden="true" data-deco>
-            <span class="index">05</span>
-            <span class="ruler ruler--h" data-rule></span>
-        </div>
         <ol class="diferenciais-list" role="list">
             <li class="diferencial" data-reveal="row">
-                <span class="index diferencial-num" aria-hidden="true" data-deco>01</span>
                 <h3 class="diferencial-title">Exclusividade</h3>
                 <p class="diferencial-copy">
                     Somos especialistas em produzir mobiliários exclusivos e personalizados de alto padrão.
                 </p>
-                <span class="diferencial-ticks ruler ruler--h" aria-hidden="true" data-deco></span>
             </li>
             <li class="diferencial" data-reveal="row">
-                <span class="index diferencial-num" aria-hidden="true" data-deco>02</span>
-                <h3 class="diferencial-title">+ De <span data-counter>30</span> Anos de História</h3>
+                <h3 class="diferencial-title">+ De 30 Anos de História</h3>
                 <p class="diferencial-copy">
                     Tradição e excelência em cada projeto executado no Rio de Janeiro.
                 </p>
-                <span class="diferencial-ticks ruler ruler--h" aria-hidden="true" data-deco></span>
             </li>
             <li class="diferencial" data-reveal="row">
-                <span class="index diferencial-num" aria-hidden="true" data-deco>03</span>
-                <h3 class="diferencial-title"><span data-counter>3</span> Anos de Garantia</h3>
+                <h3 class="diferencial-title">3 Anos de Garantia</h3>
                 <p class="diferencial-copy">
                     Segurança total na tecnologia de construção, com materiais de excelência e acabamento perfeito.
                 </p>
-                <span class="diferencial-ticks ruler ruler--h" aria-hidden="true" data-deco></span>
             </li>
             <li class="diferencial" data-reveal="row">
-                <span class="index diferencial-num" aria-hidden="true" data-deco>04</span>
                 <h3 class="diferencial-title">Transparência</h3>
                 <p class="diferencial-copy">
                     Aqui você acompanha o andamento do seu projeto em todas as etapas de fabricação. Do projeto à entrega.
                 </p>
-                <span class="diferencial-ticks ruler ruler--h" aria-hidden="true" data-deco></span>
             </li>
         </ol>
     </div>
@@ -259,12 +230,10 @@
     <div class="container">
         <div class="depoimentos-head grid">
             <div class="depoimentos-meta">
-                <span class="index" aria-hidden="true" data-deco>06</span>
                 <p class="label">Depoimentos</p>
             </div>
             <h2 class="title title--xl" id="depoimentos-title" data-reveal="lines">O que dizem nossos clientes</h2>
         </div>
-        <div class="ruler ruler--h ruler--measure depoimentos-ruler" aria-hidden="true" data-deco data-rule></div>
         <div class="shapo-slot">
             <div id="shapo-widget-90902cd202d1d30c8685"></div>
         </div>
@@ -275,7 +244,6 @@
 <section id="contato" class="section contato on-dark" aria-labelledby="contato-title" data-bg="dark">
     <div class="container">
         <div class="contato-meta">
-            <span class="index" aria-hidden="true" data-deco>07</span>
             <p class="label">Atendimento Exclusivo</p>
         </div>
         <h2 class="contato-title" id="contato-title" data-reveal="lines">
@@ -286,15 +254,15 @@
                 Entre em contato para agendar um atendimento ou acompanhe nosso dia a dia e inspirações nas redes sociais.
             </p>
             <div class="contato-actions" data-reveal="fade">
-                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-lg" data-magnetic>
+                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-lg">
                     <span class="btn-fill" aria-hidden="true"></span>
                     <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
-                    <span class="roll"><span class="roll-text" data-text="Fale conosco">Fale conosco</span></span>
+                    <span>Fale conosco</span>
                 </a>
-                <a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg" data-magnetic>
+                <a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">
                     <span class="btn-fill" aria-hidden="true"></span>
                     <svg class="icon" aria-hidden="true"><use href="#icon-instagram"/></svg>
-                    <span class="roll"><span class="roll-text" data-text="Siga no Instagram">Siga no Instagram</span></span>
+                    <span>Siga no Instagram</span>
                 </a>
             </div>
         </div>
@@ -314,18 +282,15 @@
                 Desenvolvido por Caíque Alonso
             </span>
         </div>
-        <button type="button" class="back-to-top" aria-label="Voltar ao topo" data-magnetic>
+        <button type="button" class="back-to-top" aria-label="Voltar ao topo">
             <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
         </button>
     </div>
-    <svg class="footer-mark" viewBox="0 0 1000 210" aria-hidden="true" focusable="false" data-deco><text x="500" y="292" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs">MEDE</text></svg>
 
     <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Falar no WhatsApp">
         <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
     </a>
 </footer>
-
-<div class="progress" aria-hidden="true" data-deco><span></span></div>
 
 </body>
 </html>

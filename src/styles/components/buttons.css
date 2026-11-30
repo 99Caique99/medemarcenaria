@@ -1,30 +1,4 @@
 @layer components {
-  /* ---------- Texto que rola (rótulo sobe, cópia idêntica entra por baixo) ----------
-     A cópia é conteúdo gerado com texto alternativo vazio: leitores de tela não a leem. */
-  .roll {
-    display: inline-block;
-    overflow: hidden;
-    vertical-align: top;
-    line-height: 1.25;
-  }
-  .roll-text {
-    position: relative;
-    display: inline-block;
-    transition: transform var(--dur-base) var(--ease-out-expo);
-    &::after {
-      content: attr(data-text);
-      content: attr(data-text) / "";
-      position: absolute;
-      top: 100%;
-      left: 0;
-      white-space: nowrap;
-    }
-  }
-  @media (hover: hover) {
-    :is(a, button):hover .roll-text { transform: translateY(-100%); }
-  }
-  :is(a, button):focus-visible .roll-text { transform: translateY(-100%); }
-
   .icon { width: 1.125rem; height: 1.125rem; flex: none; }
 
   /* ---------- Botão (primário: tinta; preenchimento de madeira sobe no hover) ---------- */

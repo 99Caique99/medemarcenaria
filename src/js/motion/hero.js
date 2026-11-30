@@ -1,4 +1,4 @@
-// Hero: entrada coreografada depois do preloader e, no desktop, a "porta"
+// Hero: entrada coreografada e, no desktop, a "porta"
 // da foto que se abre até a tela inteira com a rolagem (pin + scrub).
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
@@ -13,8 +13,7 @@ function entrance(titles, { imageReveal }) {
     SplitText.create(t, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria: i === 0 ? 'auto' : 'none' }),
   );
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.fromTo(q('[data-rule]', hero), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'expo.inOut' }, 0)
-    .from(q('.hero-label', hero), { opacity: 0, x: -12, duration: 1 }, 0.3)
+  tl.from(q('.hero-label', hero), { opacity: 0, x: -12, duration: 1 }, 0.3)
     .from(splits.map((s) => s.lines), { yPercent: 110, duration: 1.2, stagger: 0.08 }, 0.15)
     .from(q('.hero-lead', hero), { opacity: 0, y: 24, duration: 1 }, 0.6)
     .from(hero.querySelectorAll('.hero-actions > *'), { opacity: 0, y: 24, duration: 1, stagger: 0.1 }, 0.7);
