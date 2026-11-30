@@ -1,64 +1,44 @@
-/* Diferenciais: lista editorial de largura total, não cards. */
 @layer sections {
-  .diferenciais { padding-top: 0; }
-  .diferenciais-list {
-    container-type: inline-size;
-    list-style: none;
-    padding: 0;
-    border-bottom: 1px solid var(--c-line-strong);
-  }
+  /* Linhas com filete: h3 em serifa à esquerda, descrição à direita. */
+  .diferenciais { padding-top: calc(var(--space-section) * 0.6); }
+
+  .diferenciais-list { border-bottom: 1px solid var(--c-line); }
 
   .diferencial {
-    position: relative;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-2) var(--space-3);
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-3);
+    align-items: baseline;
     padding-block: var(--space-5);
-    border-top: 1px solid var(--c-line-strong);
+    border-top: 1px solid var(--c-line);
+    transition: border-color var(--dur-ui) var(--ease-out);
+    @media (width >= 64rem) { padding-block: var(--space-6); }
 
-    /* Hairline superior que "acende" na cor da madeira */
-    &::before {
-      content: "";
-      position: absolute;
-      inset: -1px 0 auto;
-      height: 1px;
-      background: var(--c-accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform var(--dur-slow) var(--ease-out-expo);
+    @media (hover: hover) {
+      &:hover { border-top-color: var(--c-ink); }
+      &:hover .diferencial-title { transform: translateX(8px); }
     }
   }
+
   .diferencial-title {
+    grid-column: 1 / -1;
     font-size: var(--fs-h3);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    transition: transform var(--dur-base) var(--ease-out-expo), color var(--dur-base) var(--ease-out-expo);
+    line-height: 1.05;
+    transition: transform var(--dur-ui) var(--ease-out);
   }
   .diferencial-copy {
-    max-width: 36ch;
+    grid-column: 1 / -1;
+    max-width: 46ch;
     color: var(--c-ink-muted);
   }
 
-  @container (width >= 48rem) {
-    .diferencial {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-      align-items: start;
-      gap: var(--space-5);
-      padding-block: var(--space-6);
-    }
-    .diferencial-copy { padding-top: 0.4em; }
+  @media (width >= 48rem) {
+    .diferencial-title { grid-column: 1 / 5; }
+    .diferencial-copy { grid-column: 5 / -1; }
   }
-
-  /* Estado ativo: hover no desktop; no toque, ao entrar na viewport (.is-active via JS) */
-  .diferencial.is-active,
-  .diferencial:focus-within {
-    &::before { transform: scaleX(1); }
-    .diferencial-title { transform: translateX(12px); }
-  }
-  @media (hover: hover) {
-    .diferencial:hover {
-      &::before { transform: scaleX(1); }
-      .diferencial-title { transform: translateX(12px); color: var(--c-accent); }
-    }
+  @media (width >= 64rem) {
+    .diferencial-title { grid-column: 1 / 7; }
+    .diferencial-copy { grid-column: 8 / 12; }
   }
 }

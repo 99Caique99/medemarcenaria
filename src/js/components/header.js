@@ -1,37 +1,50 @@
-// Header: estado "rolado" depois de 80px (sentinela, sem listener de scroll),
-// indicador da seção ativa e visibilidade do botão flutuante do WhatsApp.
-// O esconder/mostrar pela direção da rolagem fica em motion/scroll.js (ScrollTrigger).
+// Header: transparente sobre o hero, sólido com filete depois de 80px
+// (sentinela + IntersectionObserver), some ao rolar para baixo e volta ao
+// rolar para cima. Também mostra o WhatsApp flutuante depois do hero.
 export function initHeader() {
   const header = document.getElementById('navbar');
-  if (!header) return;
+  if (!header) return () => {};
 
   const sentinel = document.createElement('div');
   sentinel.setAttribute('aria-hidden', 'true');
   sentinel.style.cssText = 'position:absolute;top:80px;left:0;width:1px;height:1px;pointer-events:none';
   document.body.prepend(sentinel);
-  new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting)).observe(sentinel);
+  const solidIO = new IntersectionObserver(([e]) => header.classList.toggle('is-solid', !e.isIntersecting));
+  solidIO.observe(sentinel);
 
-  // Seção ativa: "Início" no hero, "Conheça-nos" do Sobre em diante.
-  const links = [...header.querySelectorAll('.nav-link[data-section]')];
-  const sections = links.map((a) => document.getElementById(a.dataset.section)).filter(Boolean);
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        for (const a of links) {
-          if (a.dataset.section === e.target.id) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        }
+  // Direção da rolagem: um listener passivo, uma leitura por quadro.
+  let lastY = scrollY;
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY;
+      if (Math.abs(y - lastY) > 6) {
+        header.classList.toggle('is-hidden', y > lastY && y > window.innerHeight * 0.5);
+        lastY = y;
       }
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  sections.forEach((s) => io.observe(s));
+      ticking = false;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  // Foco no header (teclado) sempre o traz de volta.
+  const onFocus = () => header.classList.remove('is-hidden');
+  header.addEventListener('focusin', onFocus);
 
-  // Botão flutuante aparece depois do hero (no hero já há o CTA principal).
   const float = document.querySelector('.whatsapp-float');
   const hero = document.getElementById('inicio');
+  let floatIO;
   if (float && hero) {
-    new IntersectionObserver(([e]) => float.classList.toggle('is-visible', !e.isIntersecting), { rootMargin: '0px 0px -40% 0px' }).observe(hero);
+    floatIO = new IntersectionObserver(([e]) => float.classList.toggle('is-visible', !e.isIntersecting), { rootMargin: '0px 0px -40% 0px' });
+    floatIO.observe(hero);
   }
+
+  return () => {
+    solidIO.disconnect();
+    floatIO?.disconnect();
+    removeEventListener('scroll', onScroll);
+    header.removeEventListener('focusin', onFocus);
+    sentinel.remove();
+  };
 }

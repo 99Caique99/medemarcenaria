@@ -1,40 +1,36 @@
-/* Rodapé: dados legais + a marca em escala monumental, cortada pela borda. */
 @layer sections {
+  /* Escuro e limpo, continua o Contato; logo pequena. */
   .footer {
     position: relative;
-    overflow: hidden;
-    padding-top: var(--space-5);
+    z-index: 1;
     font-size: var(--fs-small);
     color: var(--c-on-dark-muted);
   }
+
   .footer-grid {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: start;
-    gap: var(--space-4) var(--space-6);
-    padding-bottom: var(--space-5);
-  }
-  .footer-legal { display: grid; gap: var(--space-1); }
-  .footer-credit { margin-left: auto; }
-  .back-to-top {
     display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--c-line-dark);
-    border-radius: 50%;
-    color: var(--c-on-dark);
-    cursor: pointer;
-    transition: background-color var(--dur-base) var(--ease-out-expo), color var(--dur-base) var(--ease-out-expo);
-    .icon { rotate: -90deg; }
-    &:active { scale: 0.95; }
-  }
-  @media (hover: hover) {
-    .back-to-top:hover { background: var(--c-on-dark); color: var(--c-dark); }
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-4);
+    align-items: end;
+    padding-block: var(--space-6) max(var(--space-6), calc(env(safe-area-inset-bottom) + var(--space-5)));
+    border-top: 1px solid var(--c-line-dark);
   }
 
-  @media (width < 48rem) {
-    .footer-credit { margin-left: 0; width: 100%; }
-    .footer { padding-bottom: 0; }
+  .footer-logo {
+    grid-column: 1 / -1;
+    width: 48px;
+    height: auto;
+    filter: brightness(0) invert(93%) sepia(8%) saturate(420%) hue-rotate(337deg);
+    opacity: 0.9;
+  }
+  .footer-legal, .footer-place, .footer-credit { grid-column: 1 / -1; }
+  .footer-credit { padding-right: calc(3.25rem + var(--space-3)); }
+
+  @media (width >= 64rem) {
+    .footer-logo { grid-column: 1 / 3; }
+    .footer-legal { grid-column: 3 / 8; }
+    .footer-place { grid-column: 8 / 10; }
+    .footer-credit { grid-column: 10 / 13; text-align: right; padding-right: calc(3.25rem + var(--space-4)); }
   }
 }

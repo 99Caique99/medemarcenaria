@@ -6,8 +6,7 @@
     padding-inline: var(--gutter);
   }
 
-  /* Grid 4 / 8 / 12 colunas. Os filhos escolhem colunas com --span/--start
-     ou com grid-column direto nas seções. */
+  /* Grid editorial 4 / 8 / 12 colunas (--cols vem dos tokens). */
   .grid {
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
@@ -19,13 +18,55 @@
     padding-block: var(--space-section);
   }
 
-  /* Overlay de grid (só em dev, tecla G) */
-  .grid-debug {
-    position: fixed;
-    inset: 0;
-    z-index: 300;
-    pointer-events: none;
-    & > div { height: 100%; }
-    & span { height: 100%; background: rgb(133 96 63 / 0.08); outline: 1px solid rgb(133 96 63 / 0.2); }
+  /* Seções sobre o hero sticky precisam de fundo próprio. */
+  main > .section, main > .hero-wrap > .section {
+    z-index: 1;
+    background: var(--page-bg);
   }
+
+  .on-dark {
+    --page-bg: var(--c-bg-dark);
+    background: var(--c-bg-dark);
+    color: var(--c-on-dark);
+    --c-ink-muted: var(--c-on-dark-muted);
+    --c-accent: var(--c-on-dark-accent);
+    --c-line: var(--c-line-dark);
+    ::selection { background: var(--c-on-dark); color: var(--c-bg-dark); }
+  }
+
+  /* Tipografia de seção compartilhada */
+  .title {
+    font-size: var(--fs-h2);
+    line-height: 1;
+    & .em { color: var(--c-accent); }
+  }
+  .title--center { text-align: center; }
+
+  .body-copy {
+    max-width: 58ch;
+    color: var(--c-ink-muted);
+    & strong { color: var(--c-ink); }
+  }
+  .on-dark .body-copy strong { color: var(--c-on-dark); }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  /* Moldura de imagem: corta o excesso da parallax e da cortina. */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--c-bg-alt);
+    & .frame-inner, & picture, & img {
+      width: 100%;
+      height: 100%;
+    }
+    & img { object-fit: cover; }
+  }
+  .on-dark .frame { background: #2f2620; }
+  .frame--4x5 { aspect-ratio: 4 / 5; }
 }

@@ -1,37 +1,30 @@
-/* 03 · Projetos. O vídeo é vertical (464×832): no desktop ele cresce como uma
-   porta de armário abrindo, até a altura da tela, e o título se divide em
-   duas metades que se afastam. Nunca vai a full-bleed (ficaria borrado). */
 @layer sections {
-  .projetos {
-    position: relative;
-    padding-block: var(--space-section);
-  }
-  .projetos-stage {
+  /* Escuro. H2 grande centrado, parágrafo estreito, vídeo que se expande, CTA abaixo. */
+  .projetos-head {
     display: grid;
+    justify-items: center;
     gap: var(--space-5);
-    padding-inline: var(--gutter);
-    max-width: calc(var(--container) + var(--gutter) * 2);
-    margin-inline: auto;
+    text-align: center;
   }
-  .projetos-title {
-    font-size: var(--fs-h2);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    .em { color: var(--c-accent); }
-  }
-  .projetos-half { display: inline-block; }
-  .projetos-copy {
+  .projetos-copy { max-width: 44ch; }
+
+  /* Estado final (sem motion): no celular de ponta a ponta; no desktop um
+     quadro vertical alto, porque o vídeo original é vertical (464×832). */
+  .media-expand {
     display: grid;
-    gap: var(--space-5);
+    justify-items: center;
+    margin-top: var(--space-7);
   }
-  .projetos-frame {
+  .media-expand-frame {
     position: relative;
-    width: min(100%, 24rem);
+    width: 100%;
     aspect-ratio: 464 / 832;
-    max-height: 82svh;
-    justify-self: center;
     overflow: hidden;
-    background: var(--c-ink);
+    background: #2f2620;
+    @media (width >= 48rem) {
+      width: auto;
+      height: min(92svh, 64rem);
+    }
   }
   .projetos-video {
     width: 100%;
@@ -39,83 +32,36 @@
     object-fit: cover;
   }
 
+  /* Pausa/reproduz: quadrado, filete fino, ícone desenhado em CSS */
   .video-toggle {
     position: absolute;
-    left: var(--space-3);
+    right: var(--space-3);
     bottom: var(--space-3);
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 50%;
-    background: rgb(31 27 23 / 0.55);
-    border: 1px solid rgb(249 228 183 / 0.4);
-    color: var(--brand-gold);
-    cursor: pointer;
-    &:focus-visible { outline-color: var(--brand-gold); }
-    &:active { scale: 0.95; }
+    border: 1px solid rgb(241 227 211 / 0.5);
+    border-radius: 0;
+    color: var(--c-on-dark);
+    background: rgb(24 18 14 / 0.35);
+    transition: background-color var(--dur-ui) var(--ease-out);
+    @media (hover: hover) { &:hover { background: rgb(24 18 14 / 0.6); } }
+    &:focus-visible { outline-color: var(--c-on-dark); outline-offset: 2px; }
   }
-  /* Ícone: duas barras (pausar) ou triângulo (reproduzir), só CSS */
   .video-toggle-icon {
     width: 10px;
     height: 12px;
-    border-inline: 3px solid currentColor;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
-  .video-toggle[data-state="paused"] .video-toggle-icon {
-    width: 0;
-    height: 0;
-    margin-left: 3px;
-    border-style: solid;
-    border-width: 6px 0 6px 10px;
-    border-color: transparent transparent transparent currentColor;
+  [data-state="playing"] .video-toggle-icon {
+    clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0);
   }
 
-  @media (width >= 64rem) {
-    .projetos { padding-block: 0; }
-    .projetos-stage {
-      --fh: calc(100svh - var(--header-h) - var(--space-6));
-      --fw: calc(var(--fh) * 464 / 832);
-      position: relative;
-      display: block;
-      height: 100svh;
-      max-width: none;
-    }
-    .projetos-index {
-      position: absolute;
-      top: calc(var(--header-h) + var(--space-4));
-      left: var(--gutter);
-    }
-    .projetos-frame {
-      position: absolute;
-      top: calc(var(--header-h) + var(--space-5) / 2);
-      left: 50%;
-      width: var(--fw);
-      height: var(--fh);
-      max-height: none;
-      margin-left: calc(var(--fw) / -2);
-      transform-origin: 50% 50%;
-    }
-    .projetos-title {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      br { display: none; }
-    }
-    .projetos-half {
-      position: absolute;
-      top: 42%;
-      width: calc(50% - var(--fw) / 2 - var(--gutter) * 2);
-      translate: 0 -50%;
-    }
-    .projetos-half--l { right: calc(50% + var(--fw) / 2 + var(--gutter)); text-align: right; }
-    .projetos-half--r { left: calc(50% + var(--fw) / 2 + var(--gutter)); }
-    .projetos-copy {
-      position: absolute;
-      left: var(--gutter);
-      bottom: var(--space-6);
-      width: min(26rem, calc(50% - var(--fw) / 2 - var(--gutter) * 2));
-      z-index: 1;
-    }
+  .projetos-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-6);
   }
 }

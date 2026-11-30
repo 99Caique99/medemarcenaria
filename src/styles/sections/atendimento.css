@@ -1,25 +1,21 @@
 @layer sections {
-  /* Sem JS o fundo alternativo é aplicado direto na seção. Com JS, o fundo do
-     <body> é interpolado no scroll (src/js/motion/background.js). */
-  html:not(.js) [data-bg="alt"] { background: var(--c-bg-alt); }
-
-  /* 04 · Atendimento: composição invertida (texto à esquerda, imagem maior à direita) */
-  .atendimento-grid { row-gap: var(--space-6); align-items: center; }
+  /* Texto nas colunas 2–5; imagem nas 7–12, deslocada 15vh para baixo. */
+  .atendimento-grid { row-gap: var(--space-6); }
   .atendimento-text {
     grid-column: 1 / -1;
-    display: grid;
-    gap: var(--space-5);
-    align-content: start;
+    & .title { margin-bottom: var(--space-5); }
+    & .actions { margin-top: var(--space-6); }
   }
-  .atendimento-text .section-index { margin-bottom: 0; }
   .atendimento-media { grid-column: 1 / -1; }
+  .frame--sobre3 { aspect-ratio: 1170 / 1418; }
 
   @media (width >= 48rem) {
-    .atendimento-text { grid-column: 1 / span 4; }
-    .atendimento-media { grid-column: 5 / -1; }
+    .atendimento-text { grid-column: 1 / 7; }
+    .atendimento-media { grid-column: 3 / -1; }
   }
   @media (width >= 64rem) {
-    .atendimento-text { grid-column: 1 / span 5; padding-bottom: 12%; }
-    .atendimento-media { grid-column: 7 / -1; }
+    .atendimento-grid { align-items: start; }
+    .atendimento-text { grid-column: 2 / 6; padding-top: var(--space-6); }
+    .atendimento-media { grid-column: 7 / 13; margin-top: 15vh; }
   }
 }

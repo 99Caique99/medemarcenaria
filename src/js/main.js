@@ -12,7 +12,7 @@ const motion = new Promise((resolve) => {
   if (document.readyState === 'complete') go();
   else addEventListener('load', go, { once: true });
 });
-motion.then(({ initMotion }) => initMotion({ ready: Promise.resolve(false) }));
+motion.then(({ initMotion }) => initMotion());
 
 initHeader();
 initMenu();
@@ -24,4 +24,3 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
 
-if (import.meta.env.DEV) import('./dev/grid.js');

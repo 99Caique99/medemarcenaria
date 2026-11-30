@@ -1,20 +1,20 @@
-/* 06 · Depoimentos: composição tipográfica forte + widget Shapo (depoimentos reais). */
 @layer sections {
-  .depoimentos-head { row-gap: var(--space-4); align-items: start; }
-  .depoimentos-meta {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: var(--space-3);
-    align-items: center;
-    color: var(--c-ink);
-  }
-  .depoimentos-head .title { grid-column: 1 / -1; max-width: 14ch; }
-  @media (width >= 64rem) {
-    .depoimentos-meta { grid-column: 1 / span 3; padding-top: 1.2em; }
-    .depoimentos-head .title { grid-column: 4 / -1; }
+  .depoimentos { padding-top: calc(var(--space-section) * 0.75); }
+
+  .depoimentos-head {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-7);
+    text-align: center;
+    & .label { color: var(--c-ink-muted); }
+    & .title { max-width: 14ch; }
   }
 
+  /* Reserva altura para o widget (evita salto quando o Shapo carrega). */
   .shapo-slot {
-    min-height: 22rem;
+    min-height: 28rem;
+    max-width: 72rem;
+    margin-inline: auto;
   }
 }

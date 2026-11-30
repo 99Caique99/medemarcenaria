@@ -21,6 +21,9 @@ const ALLOWED = {
   ariaLabels: ['Principal', 'Reproduzir vídeo', 'Voltar ao topo'],
   links: ['#conteudo'],
 };
+// Remoções exigidas pelo briefing v2 (§2: navegação única; o menu móvel
+// reaproveita os mesmos links): o trio do menu aparecia duas vezes.
+const REMOVED_ONCE = ['Início', 'Conheça-nos', 'Orçamento'];
 
 const args = process.argv.slice(2);
 const check = args.includes('--check');
@@ -38,11 +41,14 @@ const lock = await page.evaluate(() => {
   const skip = (el) => el.closest('[data-deco], [id^="shapo-widget"] > *, script, style, noscript, template, svg');
 
   // Texto visível em ordem do documento, um item por nó de texto.
+  // O fallback dentro de <video> não é renderizado por navegadores com suporte a
+  // vídeo: é conferido à parte (videoFallback), não na sequência de texto visível.
+  const inVideo = (el) => el.closest('video');
   const text = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const t = norm(n.textContent);
-    if (t && !skip(n.parentElement)) text.push(t);
+    if (t && !skip(n.parentElement) && !inVideo(n.parentElement)) text.push(t);
   }
 
   const headings = [...document.querySelectorAll('h1, h2, h3')]
@@ -64,6 +70,7 @@ const lock = await page.evaluate(() => {
     .filter((s) => !/stylesheet|modulepreload|rel="preload"|dns-prefetch|preconnect/.test(s));
 
   return {
+    videoFallback: [...document.querySelectorAll('video')].map((v) => norm(v.textContent)),
     lang: document.documentElement.lang,
     head,
     headings,
@@ -91,7 +98,18 @@ const ok = (label) => console.log(`✔ ${label}`);
 // O texto é comparado como sequência de palavras: quebrar um título em <span>
 // muda os nós, mas não pode mudar as palavras nem a ordem.
 const words = (arr) => arr.join(' ').replace(/ ([.,!?])/g, '$1').split(' ');
-const a = words(before.text), b = words(lock.text.filter((t) => !ALLOWED.text.includes(t)));
+const beforeText = [...before.text];
+const dup = beforeText.findIndex((_, i) => REMOVED_ONCE.every((t, j) => beforeText[i + j] === t) && REMOVED_ONCE.every((t, j) => beforeText[i + 3 + j] === t));
+if (dup >= 0) { beforeText.splice(dup, REMOVED_ONCE.length); console.log(`ℹ remoção permitida (navegação duplicada): ${REMOVED_ONCE.join(' · ')}`); }
+const VIDEO_FALLBACK = 'Seu navegador não suporta vídeos.';
+if (!before.videoFallback) {
+  // lock antigo: o fallback estava na sequência; tira para comparar e confere à parte.
+  const i = beforeText.indexOf(VIDEO_FALLBACK);
+  if (i >= 0) beforeText.splice(i, 1);
+}
+JSON.stringify(lock.videoFallback) === JSON.stringify(before.videoFallback ?? [VIDEO_FALLBACK])
+  ? ok('Texto alternativo do vídeo') : fail('Texto alternativo do vídeo', [`depois: ${JSON.stringify(lock.videoFallback)}`]);
+const a = words(beforeText), b = words(lock.text.filter((t) => !ALLOWED.text.includes(t)));
 const addedText = lock.text.filter((t) => ALLOWED.text.includes(t));
 if (addedText.length) console.log(`ℹ acréscimos permitidos (texto): ${addedText.join(' · ')}`);
 if (a.join(' ') === b.join(' ')) ok(`Texto visível idêntico (${a.length} palavras)`);
