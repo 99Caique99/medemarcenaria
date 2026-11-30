@@ -1,42 +1,113 @@
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: none; text-size-adjust: none; }
+  img, picture, video, svg { display: block; max-width: 100%; }
+  img, video { height: auto; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  p, h1, h2, h3 { overflow-wrap: break-word; }
+}
+
 @layer base {
   html {
-    /* Atualizado via JS com a altura real da navbar */
-    scroll-padding-top: var(--nav-h, 120px);
-    scrollbar-color: var(--color-mede-gold-deep) var(--color-mede-cream);
+    scroll-padding-top: var(--header-h);
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-accent-2) transparent;
+    background: var(--c-bg);
   }
-
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
-    html.lenis { scroll-behavior: auto; } /* a inércia já vem do Lenis (src/js/smooth.js) */
+    html.lenis { scroll-behavior: auto; }
   }
 
   body {
-    background-color: var(--color-mede-white);
-    color: var(--color-mede-brown);
+    min-height: 100svh;
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--ff-sans);
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-kerning: normal;
     overflow-x: clip;
   }
 
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
+  /* Grão de filme: dá materialidade de papel. Estático (sem custo por quadro). */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+
+  h1, h2, h3 {
+    font-family: var(--ff-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  em, .em { font-style: italic; }
+  p { text-wrap: pretty; }
+  strong { font-weight: 600; }
 
   :focus-visible {
-    outline: 2px solid var(--color-mede-highlight);
-    outline-offset: 3px;
+    outline: 2px solid var(--c-ink);
+    outline-offset: 4px;
+    border-radius: 1px;
   }
-  .on-dark :focus-visible,
-  .on-dark:focus-visible {
-    outline-color: var(--color-mede-gold);
+  .on-dark :focus-visible { outline-color: var(--c-on-dark); }
+
+  ::selection { background: var(--c-ink); color: var(--brand-gold); }
+
+  [hidden] { display: none !important; }
+}
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 
-  ::selection {
-    background-color: var(--color-mede-brown);
-    color: var(--color-mede-gold);
+  .skip-link {
+    position: fixed;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 200;
+    padding: var(--space-3) var(--space-4);
+    background: var(--c-ink);
+    color: var(--c-bg);
+    font-size: var(--fs-small);
+    transform: translateY(-200%);
+    &:focus-visible { transform: none; outline-color: var(--c-accent-2); }
   }
 
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: var(--color-mede-cream); }
-  ::-webkit-scrollbar-thumb { background: var(--color-mede-gold-deep); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-mede-highlight); }
+  /* Rótulo editorial: caixa alta, tracking aberto */
+  .label {
+    font-family: var(--ff-sans);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  /* Numeração editorial 01–07 (decorativa) */
+  .index {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-label);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--c-accent-ink);
+  }
+  .on-dark .index { color: var(--c-accent-2); }
 }

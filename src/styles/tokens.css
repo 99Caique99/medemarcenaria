@@ -1,0 +1,77 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Toda cor deriva da paleta original do site (ver docs/DESIGN.md):
+   cream #f1e3d3 · gold #f9e4b7 · gold-deep #cba26b · brown #5f5549 · highlight #85603f
+   ========================================================================== */
+@layer tokens {
+  :root {
+    /* Paleta original (referência) */
+    --brand-cream: #f1e3d3;
+    --brand-gold: #f9e4b7;
+    --brand-gold-deep: #cba26b;
+    --brand-brown: #5f5549;
+    --brand-wood: #85603f;
+
+    /* Cores de uso. Contrastes medidos (WCAG) ao lado. */
+    --c-bg: #f7f0e7;          /* cream 50% + branco: o "papel"                   */
+    --c-bg-alt: var(--brand-cream);
+    --c-ink: #2e2822;         /* brown escurecido · 12,9:1 no --c-bg              */
+    --c-ink-muted: var(--brand-brown); /* 6,4:1 no --c-bg · 5,8:1 no --c-bg-alt  */
+    --c-accent: var(--brand-wood);     /* 5,0:1 no --c-bg · 4,45:1 no alt (só texto grande) */
+    --c-accent-ink: color-mix(in srgb, var(--brand-wood) 85%, black); /* madeira p/ texto pequeno · ≥ 5,5:1 nos dois fundos claros */
+    --c-accent-2: var(--brand-gold-deep); /* só linhas/detalhes no claro · 7,3:1 no --c-dark */
+    --c-dark: #1f1b17;        /* fechamento (contato + rodapé)                    */
+    --c-on-dark: var(--brand-gold);    /* 13,7:1 no --c-dark                       */
+    --c-on-dark-muted: color-mix(in srgb, var(--brand-cream) 72%, var(--c-dark)); /* ≈ 8:1 */
+    --c-line: rgb(46 40 34 / 0.16);
+    --c-line-strong: rgb(46 40 34 / 0.32);
+    --c-line-dark: rgb(249 228 183 / 0.18);
+
+    /* Tipografia */
+    --ff-display: "Instrument Serif", "Serif Fallback", Georgia, serif;
+    --ff-sans: "Instrument Sans", "Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+    --ff-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    --fs-mega: clamp(3.5rem, 2rem + 8vw, 11rem);
+    --fs-h2: clamp(2.5rem, 1.4rem + 4vw, 6rem);
+    --fs-h3: clamp(1.75rem, 1.1rem + 2vw, 3.5rem);
+    --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+    --fs-small: 0.875rem;
+    --fs-label: 0.75rem;
+
+    /* Espaço (escala 4/8) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 2rem;
+    --space-6: 3rem;
+    --space-7: 4.5rem;
+    --space-section: clamp(6rem, 4rem + 10vw, 14rem);
+    --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+
+    /* Motion */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+    --dur-fast: 240ms;
+    --dur-base: 600ms;
+    --dur-slow: 1200ms;
+
+    /* Layout */
+    --container: 1600px;
+    --header-h: 72px;
+    --cols: 4;
+  }
+
+  @media (width >= 48rem) { :root { --cols: 8; } }
+  @media (width >= 64rem) { :root { --cols: 12; } }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --c-ink-muted: var(--c-ink);
+      --c-line: rgb(46 40 34 / 0.5);
+      --c-line-strong: var(--c-ink);
+      --c-on-dark-muted: var(--c-on-dark);
+    }
+  }
+}

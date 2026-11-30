@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
-import tailwindcss from '@tailwindcss/vite';
 import * as site from './src/config.js';
 import images from './src/images.json' with { type: 'json' };
 
@@ -9,13 +8,13 @@ const parseAttrs = (str) => Object.fromEntries([...str.matchAll(attrRe)].map(([,
 
 // <mede-img key="hero" alt="…" sizes="…" class="…" eager></mede-img>
 // → <picture> com AVIF + WebP responsivos, width/height (evita CLS) e lazy-loading.
-function picture({ key, alt, sizes = '100vw', class: cls = '', eager, 'picture-class': picCls = 'contents' }) {
+function picture({ key, alt, sizes = '100vw', class: cls = '', eager, 'picture-class': picCls = '' }) {
   const img = images[key];
   if (!img) throw new Error(`Imagem desconhecida: ${key}`);
   const set = (ext) => img.widths.map((w) => `img/${key}-${w}.${ext} ${w}w`).join(', ');
   const fallback = img.widths.find((w) => w >= 768) ?? img.widths.at(-1);
   const loading = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-  return `<picture class="${picCls}"><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="img/${key}-${fallback}.webp" srcset="${set('webp')}" sizes="${sizes}" alt="${alt}" width="${img.width}" height="${img.height}" ${loading} decoding="async" class="${cls}"></picture>`;
+  return `<picture${picCls ? ` class="${picCls}"` : ''}><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="img/${key}-${fallback}.webp" srcset="${set('webp')}" sizes="${sizes}" alt="${alt}" width="${img.width}" height="${img.height}" ${loading} decoding="async" class="${cls}"></picture>`;
 }
 
 function seo() {
@@ -29,8 +28,8 @@ function seo() {
     '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
     name: 'MEDE Marcenaria',
     description,
-    image: site.IMAGES.hero.src,
-    logo: site.IMAGES.logo.src,
+    image: url ? `${url}/og-image.jpg` : site.IMAGES.hero.src,
+    logo: url ? `${url}/img/logo-675.webp` : site.IMAGES.logo.src,
     telephone: `+${site.WHATSAPP_NUMBER}`,
     taxID: site.CNPJ,
     address: { '@type': 'PostalAddress', addressLocality: 'Rio de Janeiro', addressRegion: 'RJ', addressCountry: 'BR' },
@@ -73,7 +72,8 @@ function medeHtml() {
       const set = h.widths.map((w) => `img/hero-${w}.avif ${w}w`).join(', ');
       return `<link rel="preload" as="image" type="image/avif" imagesrcset="${set}" imagesizes="100vw" fetchpriority="high">`;
     })(),
-    POSTER: `img/hero-${images.hero.widths.find((w) => w >= 768)}.webp`,
+    // Mesmo arquivo AVIF que o hero já baixou no celular: o poster sai do cache.
+    POSTER: `img/hero-${images.hero.widths.find((w) => w >= 768)}.avif`,
   };
   return {
     name: 'mede-html',
@@ -94,6 +94,7 @@ function medeHtml() {
 // (ex.: GitHub Pages em /medemarcenaria/).
 export default defineConfig({
   base: './',
-  plugins: [medeHtml(), tailwindcss()],
-  build: { target: 'es2020', cssMinify: true, assetsInlineLimit: 0 },
+  plugins: [medeHtml()],
+  build: { target: ['es2022', 'safari16'], cssMinify: 'lightningcss', assetsInlineLimit: 0 },
+  css: { transformer: 'lightningcss', lightningcss: { targets: { safari: (16 << 16) | (4 << 8), chrome: 111 << 16, firefox: 115 << 16 } } },
 });
