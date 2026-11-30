@@ -1,12 +1,8 @@
 @layer sections {
-  .depoimentos { padding-top: calc(var(--space-section) * 0.75); }
-
   .depoimentos-head {
     display: grid;
-    justify-items: center;
     gap: var(--space-4);
     margin-bottom: var(--space-7);
-    text-align: center;
     & .label { color: var(--c-ink-muted); }
     & .title { max-width: 14ch; }
   }

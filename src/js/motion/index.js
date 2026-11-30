@@ -8,9 +8,7 @@ import { initSmooth, initAnchors } from './smooth.js';
 import { initRevealLines } from './reveal-lines.js';
 import { initRevealImage, initParallax } from './reveal-image.js';
 import { initWordReveal } from './word-reveal.js';
-import { initBgShift } from './bg-shift.js';
 import { initHeroScroll } from './hero-scroll.js';
-import { mediaExpandDesktop, mediaExpandMobile } from './media-expand.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -24,13 +22,11 @@ export async function initMotion() {
       desktop: '(min-width: 48rem) and (prefers-reduced-motion: no-preference)',
       mobile: '(max-width: 47.999rem) and (prefers-reduced-motion: no-preference)',
     },
-    ({ conditions }) => {
+    () => {
       const cleanups = [
         initSmooth(),
         initRevealLines(),
         initWordReveal(),
-        initBgShift(),
-        conditions.desktop ? mediaExpandDesktop() : mediaExpandMobile(),
       ];
       initRevealImage();
       initParallax();

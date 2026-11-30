@@ -13,9 +13,15 @@
     column-gap: var(--gutter);
   }
 
+  /* Cada dobra ocupa a tela inteira (100svh) com o conteúdo centrado na altura. */
   .section {
+    --pad: clamp(4.5rem, 3rem + 6svh, 7rem);
     position: relative;
-    padding-block: var(--space-section);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding-block: var(--pad);
   }
 
   /* Seções sobre o hero sticky precisam de fundo próprio. */
@@ -69,4 +75,37 @@
   }
   .on-dark .frame { background: #2f2620; }
   .frame--4x5 { aspect-ratio: 4 / 5; }
+
+  /* Padrão único das seções de imagem + texto (Sobre, Projetos, Atendimento):
+     mídia 4:5 em 6 colunas, texto em 4 colunas centrado na altura da mídia,
+     alternando o lado. No celular a mídia vem primeiro, sempre. */
+  .split {
+    row-gap: var(--space-6);
+    align-items: center;
+  }
+  .split-media, .split-text { grid-column: 1 / -1; }
+  .split-media { order: -1; }
+  /* A mídia nunca passa da altura útil da tela (100svh menos as margens). */
+  .split-media .frame {
+    width: min(100%, calc((100svh - var(--pad) * 2) * 0.8));
+  }
+  @media (width < 64rem) {
+    .split-media .frame { width: 100%; aspect-ratio: auto; height: 42svh; }
+  }
+  .split-text {
+    & .title { margin-bottom: var(--space-5); }
+    & .actions { margin-top: var(--space-6); }
+  }
+  @media (width >= 48rem) {
+    .split-media { grid-column: 1 / 7; }
+    .split-text { grid-column: 2 / 8; }
+  }
+  @media (width >= 64rem) {
+    .split-media, .split-text { grid-row: 1; order: 0; }
+    .split--media-left .split-media { grid-column: 1 / 7; }
+    .split--media-left .split-text { grid-column: 8 / 13; }
+    .split--media-right .split-media { grid-column: 7 / 13; }
+    .split--media-right .split-media .frame { margin-left: auto; }
+    .split--media-right .split-text { grid-column: 1 / 6; }
+  }
 }

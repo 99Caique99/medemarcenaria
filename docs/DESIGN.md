@@ -23,18 +23,17 @@ de entrada em todo elemento.
 | Escala | H1 3→9rem · H2 2,25→5,5rem · corpo 1→1,125rem · rótulos 0,75rem caixa alta, tracking 0,14em. Títulos com entrelinha 0,95–1 e tracking −0,02em; texto até 58ch, entrelinha 1,6. |
 | Linhas e cantos | Só filetes de 1px. Cantos 0 (botão do WhatsApp 2px). |
 | Grid | 4 / 8 / 12 colunas, gutter fluido, container 1600px. |
-| Espaço | `--space-section: clamp(6rem, 4rem + 10vw, 13rem)`. |
+| Dobras | Cada seção ocupa 100% da altura da tela (`min-height: 100svh`) com o conteúdo centrado na altura; margem interna `--pad: clamp(4.5rem, 3rem + 6svh, 7rem)`. |
 | Easing | `--ease-out: cubic-bezier(0.22,1,0.36,1)` · `--ease-in-out: cubic-bezier(0.65,0,0.35,1)` (iguais no GSAP, `motion/ease.js`). Durações 0,5s (UI) · 0,9s (texto) · 1,4s (imagem). |
 
 ## Seções
 
 - **Header:** transparente sobre o hero, sólido com filete depois de 80px, some ao rolar para baixo. Uma única `<nav>`; no celular ela vira o overlay escuro com links grandes em serifa (foco preso, Esc fecha, Lenis parado).
 - **Hero:** foto de ponta a ponta (100svh), gradiente escuro só embaixo, H1 embaixo à esquerda. Sticky: o Sobre sobe por cima.
-- **Sobre (claro):** foto 4:5 nas colunas 1–6, texto nas 8–11.
-- **Projetos (escuro):** H2 centrado, parágrafo estreito, vídeo que expande, CTA abaixo.
-- **Atendimento (claro):** texto nas colunas 2–5, imagem nas 7–12 deslocada 15vh.
+- **Padrão imagem + texto (Sobre, Projetos, Atendimento):** um só layout (`.split` em `layout.css`). Mídia 4:5 em 6 colunas, que nunca passa da altura útil da tela; texto em 5 colunas centrado na altura da mídia; o lado alterna (esquerda, direita, esquerda). No celular a mídia vem sempre primeiro, com 42svh de altura. O vídeo usa o mesmo quadro e a mesma cortina das fotos.
+- **Sobre (claro), Projetos (escuro), Atendimento (claro).**
 - **Diferenciais:** linhas com filete; h3 à esquerda, descrição à direita; hover escurece o filete e move o h3 8px.
-- **Depoimentos:** rótulo + H2 centrados; widget Shapo (depoimentos reais, nunca inventar).
+- **Depoimentos:** rótulo + H2 alinhados à esquerda, como todos os títulos; widget Shapo (depoimentos reais, nunca inventar).
 - **Contato + rodapé (escuro):** H2 enorme, parágrafo e dois CTAs lado a lado; rodapé limpo com logo pequena.
 - **Botões:** primário chapado, quadrado, caixa alta pequena; no hover o tom muda e a seta fina anda 4px. Secundário: texto com filete que se recolhe à direita e volta pela esquerda. `:active` opacidade 0,85. Alvos ≥ 44px. Cursor nativo.
 
@@ -43,11 +42,11 @@ de entrada em todo elemento.
 Só `transform`, `opacity` e `clip-path`. Texto se move no máximo 40px. Revelações rodam uma vez.
 Elementos que já estão na tela quando o motion carrega não são escondidos (sem "pisca").
 
-**Três momentos**
+**Dois momentos**
 
 1. **Abertura** (`components/intro.css`, CSS puro, 1ª visita da sessão): logo por máscara (0,6s), cortina sobe `inset(0)→inset(0 0 100% 0)` (1s, ease-in-out), foto 1,12→1 (1,8s), H1 por linhas, rótulo/texto/CTAs em fade. Total 1,8s. Não espera JS.
 2. **Janela do hero** (`motion/hero-scroll.js`): foto desce até 15% com zoom leve; o bloco de texto sobe mais rápido e some; o Sobre (fundo sólido) cobre o hero preso.
-3. **Vídeo que expande** (`motion/media-expand.js`): no desktop o quadro começa em 55% e cresce até a altura toda da tela (pin + scrub, 120vh); no celular a moldura abre de um recorte até a largura toda. Vídeo mudo, inline, em loop, só toca visível, botão de pausa acessível.
+O vídeo que expandia com pin foi removido a pedido do Caíque (30/11): o vídeo entra como as fotos (cortina), mudo, inline, em loop, só toca visível, com botão de pausa acessível.
 
 **Padrões discretos**
 
@@ -58,7 +57,6 @@ Elementos que já estão na tela quando o motion carrega não são escondidos (s
 | `data-reveal="image"` | `reveal-image.js` | cortina `inset(0 0 100% 0)→inset(0)` + imagem 1,15→1 (1,4s) |
 | `data-parallax` | `reveal-image.js` | imagem desliza ≤ 8% dentro da moldura |
 | `data-reveal="words"` | `word-reveal.js` | palavras 20%→100% com o scroll (só Legado e Projetos). Fora da faixa o texto fica com opacidade total. |
-| `data-theme="dark"` | `bg-shift.js` | `--page-bg` interpola claro ↔ escuro quando a seção escura chega ao meio da tela |
 
 Lenis: lerp 0,09, rolagem nativa no toque. `prefers-reduced-motion`: sem abertura, sem Lenis, sem nenhuma animação de scroll.
 O motion (GSAP + Lenis, ~57 KB gzip) só é baixado depois do `load` e, na 1ª visita, depois da abertura.
@@ -82,6 +80,6 @@ O CSS (~5 KB gzip) vai embutido no HTML pelo `vite.config.js`.
 
 ## Pendências conhecidas
 
-- **Vídeo vertical (464×832):** não dá para expandir a tela inteira na horizontal sem cortar e ampliar 3×. No desktop ele cresce até a altura da tela num quadro vertical. Com um vídeo horizontal em boa resolução (1920px+), o momento 3 pode ir de ponta a ponta.
+- **Vídeo vertical (464×832):** no quadro 4:5 ele é cortado um pouco em cima e embaixo.
 - **Foto do hero (1440×1920, vertical):** em telas de 1920px a 2560px ela é ampliada e fica levemente macia. Uma foto horizontal de 2560px+ resolve; o plano B (janela à direita com o H1 à esquerda) não foi necessário.
 - **Shapo:** o widget é de terceiros; as cores e a tipografia dele se ajustam no painel do Shapo.

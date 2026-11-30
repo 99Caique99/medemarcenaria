@@ -1,7 +1,5 @@
 @layer sections {
   /* Linhas com filete: h3 em serifa à esquerda, descrição à direita. */
-  .diferenciais { padding-top: calc(var(--space-section) * 0.6); }
-
   .diferenciais-list { border-bottom: 1px solid var(--c-line); }
 
   .diferencial {
@@ -13,7 +11,7 @@
     padding-block: var(--space-5);
     border-top: 1px solid var(--c-line);
     transition: border-color var(--dur-ui) var(--ease-out);
-    @media (width >= 64rem) { padding-block: var(--space-6); }
+    @media (width >= 64rem) { padding-block: clamp(1.5rem, 4svh, 3rem); }
 
     @media (hover: hover) {
       &:hover { border-top-color: var(--c-ink); }

@@ -21,7 +21,7 @@
     --c-on-dark-accent: #cba26b;/* gold-deep · 7,1:1                                   */
     --c-line-dark: rgb(241 227 211 / 0.16);
 
-    /* Fundo atual da página: o JS interpola entre claro e escuro com o scroll */
+    /* Fundo da seção atual (as seções escuras redefinem) */
     --page-bg: var(--c-bg);
 
     /* Tipografia */
@@ -43,7 +43,6 @@
     --space-5: 2rem;
     --space-6: 3rem;
     --space-7: 5rem;
-    --space-section: clamp(6rem, 4rem + 10vw, 13rem);
     --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
 
     /* Motion */

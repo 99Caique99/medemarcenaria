@@ -1,38 +1,11 @@
 @layer sections {
-  /* Escuro. H2 grande centrado, parágrafo estreito, vídeo que se expande, CTA abaixo. */
-  .projetos-head {
-    display: grid;
-    justify-items: center;
-    gap: var(--space-5);
-    text-align: center;
-  }
-  .projetos-copy { max-width: 44ch; }
-
-  /* Estado final (sem motion): no celular de ponta a ponta; no desktop um
-     quadro vertical alto, porque o vídeo original é vertical (464×832). */
-  .media-expand {
-    display: grid;
-    justify-items: center;
-    margin-top: var(--space-7);
-  }
-  .media-expand-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 464 / 832;
-    overflow: hidden;
-    background: #2f2620;
-    @media (width >= 48rem) {
-      width: auto;
-      height: min(92svh, 64rem);
-    }
-  }
+  /* Vídeo no mesmo quadro 4:5 das fotos; botão de pausa quadrado com filete. */
   .projetos-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  /* Pausa/reproduz: quadrado, filete fino, ícone desenhado em CSS */
   .video-toggle {
     position: absolute;
     right: var(--space-3);
@@ -42,7 +15,6 @@
     width: 2.75rem;
     height: 2.75rem;
     border: 1px solid rgb(241 227 211 / 0.5);
-    border-radius: 0;
     color: var(--c-on-dark);
     background: rgb(24 18 14 / 0.35);
     transition: background-color var(--dur-ui) var(--ease-out);
@@ -57,20 +29,5 @@
   }
   [data-state="playing"] .video-toggle-icon {
     clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0);
-  }
-
-  .projetos-cta {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-6);
-  }
-}
-
-@layer sections {
-  /* Com motion no desktop: palco de uma tela, preso enquanto o quadro cresce. */
-  .media-expand.is-pinned {
-    height: 100svh;
-    align-items: center;
-    & .media-expand-frame { height: 100svh; }
   }
 }

@@ -84,16 +84,16 @@
 
 <!-- SOBRE -->
 <section id="sobre" class="section sobre layer" aria-labelledby="sobre-title">
-    <div class="container grid sobre-grid">
-        <div class="sobre-media">
+    <div class="container grid split split--media-left">
+        <div class="split-media">
             <div class="frame frame--4x5" data-reveal="image">
                 <div class="frame-inner" data-parallax>
-                    <mede-img key="sobre1" alt="Consultoria Exclusiva" sizes="(min-width: 64rem) 48vw, 100vw"></mede-img>
+                    <mede-img key="sobre1" alt="Consultoria Exclusiva" sizes="(min-width: 64rem) 46vw, 100vw"></mede-img>
                 </div>
             </div>
         </div>
 
-        <div class="sobre-text">
+        <div class="split-text">
             <h2 class="title" id="sobre-title" data-reveal="lines">
                 Legado de <br><span class="em">Excelência</span>
             </h2>
@@ -112,40 +112,41 @@
 </div>
 
 <!-- PROJETOS (fundo escuro) -->
-<section id="projetos" class="section projetos on-dark" aria-labelledby="projetos-title" data-theme="dark">
-    <div class="container projetos-head">
-        <h2 class="title title--center" id="projetos-title" data-reveal="lines">
-            Projetos que <br><span class="em">Contam Histórias</span>
-        </h2>
-        <p class="body-copy projetos-copy" data-reveal="words">
-            Nossos mobiliários retratam a <strong>sua história, sua personalidade.</strong> Você tem parte em todos os processos, cada linha e medida é <strong>pensada para você.</strong>
-        </p>
-    </div>
-
-    <div class="media-expand" data-media-expand>
-        <div class="media-expand-frame">
-            <video class="projetos-video" loop muted playsinline preload="none" poster="{{POSTER}}" width="464" height="832">
-                <source data-src="{{VIDEO_URL}}" type="video/mp4">
-                Seu navegador não suporta vídeos.
-            </video>
-            <button type="button" class="video-toggle" aria-label="Reproduzir vídeo" data-state="paused" hidden>
-                <span class="video-toggle-icon" aria-hidden="true"></span>
-            </button>
+<section id="projetos" class="section projetos on-dark" aria-labelledby="projetos-title">
+    <div class="container grid split split--media-right">
+        <div class="split-text">
+            <h2 class="title" id="projetos-title" data-reveal="lines">
+                Projetos que <br><span class="em">Contam Histórias</span>
+            </h2>
+            <p class="body-copy" data-reveal="words">
+                Nossos mobiliários retratam a <strong>sua história, sua personalidade.</strong> Você tem parte em todos os processos, cada linha e medida é <strong>pensada para você.</strong>
+            </p>
+            <div class="actions">
+                <a href="#contato" class="btn btn-light">
+                    <span>Iniciar meu Projeto</span>
+                    <svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                </a>
+            </div>
         </div>
-    </div>
 
-    <div class="container projetos-cta">
-        <a href="#contato" class="btn btn-light">
-            <span>Iniciar meu Projeto</span>
-            <svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-        </a>
+        <div class="split-media">
+            <div class="frame frame--4x5" data-reveal="image">
+                <video class="projetos-video" loop muted playsinline preload="none" poster="{{POSTER}}" width="464" height="832">
+                    <source data-src="{{VIDEO_URL}}" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <button type="button" class="video-toggle" aria-label="Reproduzir vídeo" data-state="paused" hidden>
+                    <span class="video-toggle-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- ATENDIMENTO -->
 <section id="atendimento" class="section atendimento" aria-labelledby="atendimento-title">
-    <div class="container grid atendimento-grid">
-        <div class="atendimento-text">
+    <div class="container grid split split--media-left">
+        <div class="split-text">
             <h2 class="title" id="atendimento-title" data-reveal="lines">
                 Vamos Realizar <br><span class="em">Seu Sonho?</span>
             </h2>
@@ -161,8 +162,8 @@
             </div>
         </div>
 
-        <div class="atendimento-media">
-            <div class="frame frame--sobre3" data-reveal="image">
+        <div class="split-media">
+            <div class="frame frame--4x5" data-reveal="image">
                 <div class="frame-inner" data-parallax>
                     <mede-img key="sobre3" alt="Atendimento Personalizado MEDE" sizes="(min-width: 64rem) 46vw, 100vw"></mede-img>
                 </div>
@@ -209,7 +210,7 @@
     <div class="container">
         <div class="depoimentos-head">
             <p class="label">Depoimentos</p>
-            <h2 class="title title--center" id="depoimentos-title" data-reveal="lines">O que dizem nossos clientes</h2>
+            <h2 class="title" id="depoimentos-title" data-reveal="lines">O que dizem nossos clientes</h2>
         </div>
         <div class="shapo-slot">
             <div id="shapo-widget-90902cd202d1d30c8685"></div>
@@ -218,7 +219,7 @@
 </section>
 
 <!-- CONTATO (fundo escuro) -->
-<section id="contato" class="section contato on-dark" aria-labelledby="contato-title" data-theme="dark">
+<section id="contato" class="section contato on-dark" aria-labelledby="contato-title">
     <div class="container">
         <p class="label contato-label">Atendimento Exclusivo</p>
         <h2 class="contato-title" id="contato-title" data-reveal="lines">
@@ -240,7 +241,7 @@
 </section>
 </main>
 
-<footer class="footer on-dark" data-theme="dark">
+<footer class="footer on-dark">
     <div class="container footer-grid">
         <img src="img/logo-140.avif" alt="" width="140" height="127" class="footer-logo" data-deco loading="lazy" decoding="async">
         <div class="footer-legal">
