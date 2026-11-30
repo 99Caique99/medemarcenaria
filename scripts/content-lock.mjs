@@ -1,0 +1,107 @@
+// Congelamento de conteúdo (content lock).
+//
+//   node scripts/content-lock.mjs [dist/index.html]           grava content-lock.json
+//   node scripts/content-lock.mjs --check [dist/index.html]   compara com content-lock.json
+//
+// Lê o HTML de build com JavaScript desligado (o que o navegador, o Google e
+// um leitor de tela recebem antes de qualquer animação) e extrai: textos
+// visíveis, headings em ordem, href/src/srcset/poster/alt/aria-label e as
+// <meta>/<link> do <head>. Elementos com aria-hidden="true" (numeração,
+// régua, cópias de marquee) e o conteúdo do widget Shapo ficam de fora.
+// No --check, só são aceitas diferenças técnicas permitidas pelo briefing
+// (§2.3/§2.4): srcset/sizes de derivados, rel="noopener noreferrer", etc.
+import { readFile, writeFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const args = process.argv.slice(2);
+const check = args.includes('--check');
+const file = args.find((a) => !a.startsWith('--')) ?? 'dist/index.html';
+const lockPath = new URL('../content-lock.json', import.meta.url);
+
+const html = await readFile(file, 'utf8');
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+const page = await browser.newPage({ javaScriptEnabled: false });
+await page.setContent(html, { waitUntil: 'domcontentloaded' });
+
+const lock = await page.evaluate(() => {
+  const norm = (s) => s.replace(/\s+/g, ' ').trim();
+  const skip = (el) => el.closest('[aria-hidden="true"], [id^="shapo-widget"] > *, script, style, noscript, template, svg');
+
+  // Texto visível em ordem do documento, um item por nó de texto.
+  const text = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const t = norm(n.textContent);
+    if (t && !skip(n.parentElement)) text.push(t);
+  }
+
+  const headings = [...document.querySelectorAll('h1, h2, h3')]
+    .filter((h) => !skip(h))
+    .map((h) => `${h.tagName.toLowerCase()}: ${norm(h.getAttribute('aria-label') ?? h.textContent)}`);
+
+  const attr = (sel, name) => [...document.querySelectorAll(sel)].filter((e) => !skip(e)).map((e) => e.getAttribute(name));
+  // Para srcset/derivados só interessa a ORIGEM (nome-base do arquivo, sem largura/formato).
+  const base = (u) => u.replace(/^.*\//, '').replace(/-\d+\.(avif|webp|jpe?g|png)$/, '');
+  const media = [
+    ...[...document.querySelectorAll('img')].map((i) => `img ${base(i.getAttribute('src'))} | alt: ${i.getAttribute('alt')}`),
+    ...[...document.querySelectorAll('video')].map((v) => `video poster ${base(v.getAttribute('poster') ?? '')}`),
+    ...[...document.querySelectorAll('video source')].map((s) => `video source ${s.getAttribute('src') ?? s.getAttribute('data-src')}`),
+  ];
+
+  const head = [...document.head.querySelectorAll('meta, link, title')].map((e) =>
+    e.tagName === 'TITLE' ? `title: ${e.textContent}` :
+    `${e.tagName.toLowerCase()} ${[...e.attributes].map((a) => `${a.name}="${a.value}"`).join(' ')}`)
+    .filter((s) => !/stylesheet|modulepreload|rel="preload"|dns-prefetch|preconnect/.test(s));
+
+  return {
+    lang: document.documentElement.lang,
+    head,
+    headings,
+    text,
+    links: attr('a[href]', 'href'),
+    ariaLabels: attr('[aria-label]', 'aria-label').filter(Boolean),
+    media,
+    ids: [...document.querySelectorAll('[id]')].map((e) => e.id).filter((id) => ['inicio', 'sobre', 'contato'].includes(id)),
+  };
+});
+await browser.close();
+
+if (!check) {
+  await writeFile(lockPath, JSON.stringify(lock, null, 2) + '\n');
+  console.log(`content-lock.json gravado: ${lock.text.length} blocos de texto, ${lock.headings.length} headings, ${lock.links.length} links, ${lock.media.length} mídias, ${lock.head.length} tags de <head>.`);
+  process.exit(0);
+}
+
+// --check: compara conjuntos/sequências e lista divergências.
+const before = JSON.parse(await readFile(lockPath, 'utf8'));
+let errors = 0;
+const fail = (label, lines) => { errors += lines.length; console.log(`✘ ${label}`); lines.forEach((l) => console.log('   ' + l)); };
+const ok = (label) => console.log(`✔ ${label}`);
+
+// O texto é comparado como sequência de palavras: quebrar um título em <span>
+// muda os nós, mas não pode mudar as palavras nem a ordem.
+const words = (arr) => arr.join(' ').replace(/ ([.,!?])/g, '$1').split(' ');
+const a = words(before.text), b = words(lock.text);
+if (a.join(' ') === b.join(' ')) ok(`Texto visível idêntico (${a.length} palavras)`);
+else {
+  let i = 0; while (a[i] === b[i]) i++;
+  fail('Texto visível diverge', [`a partir da palavra ${i}:`, `antes:  …${a.slice(Math.max(0, i - 5), i + 12).join(' ')}`, `depois: …${b.slice(Math.max(0, i - 5), i + 12).join(' ')}`]);
+}
+
+const seq = (k, label) => JSON.stringify(before[k]) === JSON.stringify(lock[k]) ? ok(label) : fail(label, [`antes:  ${JSON.stringify(before[k])}`, `depois: ${JSON.stringify(lock[k])}`]);
+seq('headings', 'Headings h1–h3 na mesma ordem e texto');
+seq('lang', 'lang do documento');
+
+const set = (k, label) => {
+  const miss = [...new Set(before[k])].filter((x) => !lock[k].includes(x)).map((x) => `falta: ${x}`);
+  const extra = [...new Set(lock[k])].filter((x) => !before[k].includes(x)).map((x) => `novo:  ${x}`);
+  miss.length || extra.length ? fail(label, [...miss, ...extra]) : ok(label);
+};
+set('head', 'Metadados do <head>');
+set('links', 'href (todos os links)');
+set('ariaLabels', 'aria-label');
+set('media', 'Imagens (origem + alt) e vídeo');
+set('ids', 'Âncoras #inicio, #sobre, #contato');
+
+console.log(errors ? `\n${errors} divergência(s).` : '\nZero divergências.');
+process.exit(errors ? 1 : 0);
