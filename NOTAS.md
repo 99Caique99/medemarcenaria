@@ -1,5 +1,3 @@
-> **30/11/2026:** o visual descrito abaixo (Montserrat/Playfair, móvel 3D, Tailwind) foi substituído pelo redesign "A medida exata". Ver `docs/DESIGN.md` e `docs/FASE-0.md`. Este arquivo fica como histórico.
-
 # NOTAS — Renovação do site MEDE Marcenaria
 
 ## Decisões aprovadas (Fase 0)

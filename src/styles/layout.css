@@ -1,111 +1,28 @@
-@layer layout {
-  .container {
+/* ==========================================================================
+   LAYOUT — coluna de conteúdo centralizada
+   ========================================================================== */
+:root {
+  --gutter: var(--spacing-gutter);
+  --content-max: 72rem;
+  --nav-h-max: 72px;          /* altura da navbar no topo (sem rolar) */
+}
+
+/* Navbar completa (logo + links) só com altura suficiente; celular deitado usa a compacta */
+@media (width >= 48rem) and (height >= 500px) {
+  :root { --nav-h-max: 136px; }
+}
+
+@layer components {
+  .wrap {
+    container-type: inline-size;
     width: 100%;
-    max-width: calc(var(--container) + var(--gutter) * 2);
+    max-width: calc(var(--content-max) + var(--gutter) * 2);
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
 
-  /* Grid editorial 4 / 8 / 12 colunas (--cols vem dos tokens). */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-    column-gap: var(--gutter);
-  }
-
-  /* Cada dobra ocupa a tela inteira (100svh) com o conteúdo centrado na altura. */
   .section {
-    --pad: clamp(4.5rem, 3rem + 6svh, 7rem);
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100svh;
-    padding-block: var(--pad);
-  }
-
-  /* Seções sobre o hero sticky precisam de fundo próprio. */
-  main > .section, main > .hero-wrap > .section {
-    z-index: 1;
-    background: var(--page-bg);
-  }
-
-  .on-dark {
-    --page-bg: var(--c-bg-dark);
-    background: var(--c-bg-dark);
-    color: var(--c-on-dark);
-    --c-ink-muted: var(--c-on-dark-muted);
-    --c-accent: var(--c-on-dark-accent);
-    --c-line: var(--c-line-dark);
-    ::selection { background: var(--c-on-dark); color: var(--c-bg-dark); }
-  }
-
-  /* Tipografia de seção compartilhada */
-  .title {
-    font-size: var(--fs-h2);
-    line-height: 1;
-    & .em { color: var(--c-accent); }
-  }
-  .title--center { text-align: center; }
-
-  .body-copy {
-    max-width: 58ch;
-    color: var(--c-ink-muted);
-    & strong { color: var(--c-ink); }
-  }
-  .on-dark .body-copy strong { color: var(--c-on-dark); }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-5);
-  }
-
-  /* Moldura de imagem: corta o excesso da parallax e da cortina. */
-  .frame {
-    position: relative;
-    overflow: hidden;
-    background: var(--c-bg-alt);
-    & .frame-inner, & picture, & img {
-      width: 100%;
-      height: 100%;
-    }
-    & img { object-fit: cover; }
-  }
-  .on-dark .frame { background: #2f2620; }
-  .frame--4x5 { aspect-ratio: 4 / 5; }
-
-  /* Padrão único das seções de imagem + texto (Sobre, Projetos, Atendimento):
-     mídia 4:5 em 6 colunas, texto em 4 colunas centrado na altura da mídia,
-     alternando o lado. No celular a mídia vem primeiro, sempre. */
-  .split {
-    row-gap: var(--space-6);
-    align-items: center;
-  }
-  .split-media, .split-text { grid-column: 1 / -1; }
-  .split-media { order: -1; }
-  /* A mídia nunca passa da altura útil da tela (100svh menos as margens). */
-  .split-media .frame {
-    width: min(100%, calc((100svh - var(--pad) * 2) * 0.8));
-  }
-  @media (width < 64rem) {
-    .split-media .frame { width: 100%; aspect-ratio: auto; height: 42svh; }
-  }
-  .split-text {
-    & .title { margin-bottom: var(--space-5); }
-    & .actions { margin-top: var(--space-6); }
-  }
-  @media (width >= 48rem) {
-    .split-media { grid-column: 1 / 7; }
-    .split-text { grid-column: 2 / 8; }
-  }
-  @media (width >= 64rem) {
-    .split-media, .split-text { grid-row: 1; order: 0; }
-    .split--media-left .split-media { grid-column: 1 / 7; }
-    .split--media-left .split-text { grid-column: 8 / 13; }
-    .split--media-right .split-media { grid-column: 7 / 13; }
-    .split--media-right .split-media .frame { margin-left: auto; }
-    .split--media-right .split-text { grid-column: 1 / 6; }
+    padding-block: var(--spacing-section);
   }
 }

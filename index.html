@@ -4,255 +4,308 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>MEDE Marcenaria | Design & Excelência</title>
-    <!-- .js: estados iniciais das animações (sem JS tudo fica visível).
-         .is-intro: abertura só na 1ª visita da sessão e sem reduced-motion (animação 100% CSS, não espera o JS). -->
-    <script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('mede-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('is-intro');sessionStorage.setItem('mede-intro','1')}}catch(e){}})(document.documentElement)</script>
+    <script>/* .js: reveals; .stage-ok: reserva o espaço do móvel 3D antes do primeiro paint */(function(d){d.classList.add('js');try{if(window.WebGLRenderingContext&&(navigator.hardwareConcurrency||8)>2&&(navigator.deviceMemory||8)>=2)d.classList.add('stage-ok')}catch(e){}})(document.documentElement)</script>
     <!-- @seo -->
     {{HERO_PRELOAD}}
-    <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://cdn.shapo.io">
     <link rel="stylesheet" href="/src/styles/main.css">
     <script type="module" src="/src/js/main.js"></script>
 </head>
-<body>
+<body class="antialiased font-sans">
 
     <svg xmlns="http://www.w3.org/2000/svg" hidden>
         <symbol id="icon-whatsapp" viewBox="0 0 24 24">
             <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
         </symbol>
-        <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square">
-            <path d="M2 12h19M15 6l6 6-6 6"/>
+        <!-- Ícones Lucide (ISC) embutidos: arrow-right e instagram -->
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
         </symbol>
     </svg>
 
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <nav id="navbar" class="navbar">
+        <a href="#inicio" class="nav-brand">
+            <mede-img key="logo" alt="MEDE Marcenaria" sizes="(min-width: 768px) 80px, 62px" eager class="nav-logo"></mede-img>
+        </a>
 
-    <!-- Abertura (1ª visita): fundo + logo por máscara, depois a cortina sobe. Puramente decorativa. -->
-    <div class="intro" aria-hidden="true" data-deco>
-        <img src="img/logo-140.avif" alt="" width="140" height="127" class="intro-logo" fetchpriority="high">
-    </div>
-
-    <header class="site-header" id="navbar">
-        <div class="container site-header-inner">
-            <a href="#inicio" class="brand">
-                <mede-img key="logo" alt="MEDE Marcenaria" sizes="52px" eager class="brand-logo"></mede-img>
+        <div class="nav-links">
+            <a href="#inicio" class="nav-link">Início</a>
+            <a href="#sobre" class="nav-link">Conheça-nos</a>
+            <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                Orçamento
             </a>
-
-            <button id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" class="menu-btn">
-                <span class="menu-line"></span>
-                <span class="menu-line"></span>
-            </button>
-
-            <nav class="nav" id="site-nav" aria-label="Principal">
-                <a href="#inicio" class="nav-link"><span>Início</span></a>
-                <a href="#sobre" class="nav-link"><span>Conheça-nos</span></a>
-                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="nav-link nav-cta"><span>Orçamento</span></a>
-            </nav>
         </div>
-    </header>
 
-<main id="conteudo" tabindex="-1">
+        <button id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" class="menu-btn">
+            <span class="line line-1"></span>
+            <span class="line line-2"></span>
+            <span class="line line-3"></span>
+        </button>
+    </nav>
 
-<!-- HERO: imagem de ponta a ponta; ao rolar, o Sobre desliza por cima (hero sticky dentro de .hero-wrap) -->
-<div class="hero-wrap">
-<section id="inicio" class="hero on-image" aria-labelledby="hero-title">
-    <div class="hero-media" data-hero-media>
-        <mede-img key="hero" alt="Interior MEDE Marcenaria" sizes="100vw" eager class="hero-img"></mede-img>
+    <div id="mobile-menu" inert class="mobile-menu">
+        <a href="#inicio" class="mobile-link" data-num="01">Início</a>
+        <a href="#sobre" class="mobile-link" data-num="02">Conheça-nos</a>
+        <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="mobile-link" data-num="03">Orçamento</a>
     </div>
 
-    <div class="container hero-content" data-hero-content>
-        <p class="label hero-label">Design Sob Medida</p>
-        <h1 class="hero-title" id="hero-title">
-            <span class="line"><span>Há mais de 30 anos</span></span>
-            <span class="line"><span>entregando <span class="em">excelência</span></span></span>
-        </h1>
-        <div class="hero-foot">
+
+<main>
+<header id="inicio" class="hero on-dark">
+    <div class="hero-media">
+        <mede-img key="hero" alt="Interior MEDE Marcenaria" sizes="100vw" eager class="hero-image animate-slow-zoom"></mede-img>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="wrap hero-wrap">
+        <div class="hero-content animate-fade-up">
+            <div class="hero-eyebrow">
+                <span class="sec-num" data-num="01"></span>
+                <span class="hero-rule"></span>
+                <p class="eyebrow text-mede-gold">
+                    Design Sob Medida
+                </p>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="hero-title-row">
+                    <span class="hero-title-sm">Há mais de</span>
+                    <span class="luxury-30">30</span>
+                    <span class="hero-title-sm">anos</span>
+                </span>
+                <span class="hero-title-em gold-gradient-text">
+                    entregando excelência
+                </span>
+            </h1>
+
             <p class="hero-lead">
                 Transformamos ambientes com mobiliários de alto padrão que entregam exclusividade. Com sofisticação e personalização em cada detalhe!
             </p>
-            <div class="actions">
-                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+
+            <div class="hero-actions">
+                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
                     <span>Faça seu orçamento</span>
-                    <svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
                 </a>
-                <a href="#sobre" class="btn-link">Descubra</a>
             </div>
         </div>
-    </div>
-</section>
 
-<!-- SOBRE -->
-<section id="sobre" class="section sobre layer" aria-labelledby="sobre-title">
-    <div class="container grid split split--media-left">
-        <div class="split-media">
-            <div class="frame frame--4x5" data-reveal="image">
-                <div class="frame-inner" data-parallax>
-                    <mede-img key="sobre1" alt="Consultoria Exclusiva" sizes="(min-width: 64rem) 46vw, 100vw"></mede-img>
+    </div>
+
+    <a href="#sobre" class="scroll-cue" aria-hidden="true" tabindex="-1">
+        <span>Descubra</span>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </a>
+</header>
+
+<section id="sobre" class="section section-sobre">
+    <div class="wrap stories">
+
+        <article class="story" data-stage="2">
+            <div class="story-media reveal-mask">
+                <span class="sec-num story-num" data-num="02"></span>
+                <div class="frame-box">
+                    <div class="frame parallax-frame">
+                        <mede-img key="sobre1" alt="Consultoria Exclusiva" sizes="(min-width: 1280px) 40vw, (min-width: 768px) 60vw, 100vw" class="parallax-img"></mede-img>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div class="split-text">
-            <h2 class="title" id="sobre-title" data-reveal="lines">
-                Legado de <br><span class="em">Excelência</span>
-            </h2>
-            <p class="body-copy" data-reveal="words">
-                Há mais de três décadas entregamos o que há de <strong>melhor em móveis planejados.</strong> Qualidade e personalização é a nossa <strong>tradição.</strong>
-            </p>
-            <div class="actions">
-                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn">
-                    <span>Faça seu orçamento</span>
-                    <svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-</div>
-
-<!-- PROJETOS (fundo escuro) -->
-<section id="projetos" class="section projetos on-dark" aria-labelledby="projetos-title">
-    <div class="container grid split split--media-right">
-        <div class="split-text">
-            <h2 class="title" id="projetos-title" data-reveal="lines">
-                Projetos que <br><span class="em">Contam Histórias</span>
-            </h2>
-            <p class="body-copy" data-reveal="words">
-                Nossos mobiliários retratam a <strong>sua história, sua personalidade.</strong> Você tem parte em todos os processos, cada linha e medida é <strong>pensada para você.</strong>
-            </p>
-            <div class="actions">
-                <a href="#contato" class="btn btn-light">
-                    <span>Iniciar meu Projeto</span>
-                    <svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-            </div>
-        </div>
-
-        <div class="split-media">
-            <div class="frame frame--4x5" data-reveal="image">
-                <video class="projetos-video" loop muted playsinline preload="none" poster="{{POSTER}}" width="464" height="832">
-                    <source data-src="{{VIDEO_URL}}" type="video/mp4">
-                    Seu navegador não suporta vídeos.
-                </video>
-                <button type="button" class="video-toggle" aria-label="Reproduzir vídeo" data-state="paused" hidden>
-                    <span class="video-toggle-icon" aria-hidden="true"></span>
-                </button>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ATENDIMENTO -->
-<section id="atendimento" class="section atendimento" aria-labelledby="atendimento-title">
-    <div class="container grid split split--media-left">
-        <div class="split-text">
-            <h2 class="title" id="atendimento-title" data-reveal="lines">
-                Vamos Realizar <br><span class="em">Seu Sonho?</span>
-            </h2>
-            <p class="body-copy" data-reveal="fade">
-                Cada detalhe do seu lar merece ser <strong>único.</strong> Nossa equipe é preparada para transformar seu projeto em <strong>ambientes funcionais e sofisticados.</strong>
-                Com atendimento <strong>exclusivo</strong> do início ao fim.
-            </p>
-            <div class="actions">
-                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn">
-                    <span>Faça seu orçamento</span>
-                    <svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-            </div>
-        </div>
-
-        <div class="split-media">
-            <div class="frame frame--4x5" data-reveal="image">
-                <div class="frame-inner" data-parallax>
-                    <mede-img key="sobre3" alt="Atendimento Personalizado MEDE" sizes="(min-width: 64rem) 46vw, 100vw"></mede-img>
+            <div class="story-text reveal">
+                <h2 class="title">
+                    Legado de <br><span class="title-em gold-gradient-text">Excelência</span>
+                </h2>
+                <div class="line-reveal"></div>
+                <p class="body-copy">
+                    Há mais de três décadas entregamos o que há de <strong>melhor em móveis planejados.</strong> Qualidade e personalização é a nossa <strong>tradição.</strong>
+                </p>
+                <div class="story-actions">
+                    <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                        <span>Faça seu orçamento</span>
+                    </a>
                 </div>
             </div>
-        </div>
+        </article>
+
+        <article class="story story--reverse" data-stage="3">
+            <div class="story-text reveal">
+                <h2 class="title">
+                    Projetos que <br><span class="title-em gold-gradient-text">Contam Histórias</span>
+                </h2>
+                <div class="line-reveal"></div>
+                <p class="body-copy">
+                    Nossos mobiliários retratam a <strong>sua história, sua personalidade.</strong> Você tem parte em todos os processos, cada linha e medida é <strong>pensada para você.</strong>
+                </p>
+                <div class="story-actions">
+                    <a href="#contato" class="btn btn-gold">
+                        <span>
+                            Iniciar meu Projeto
+                        </span>
+                        <svg class="icon icon-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="story-media reveal-mask">
+                <span class="sec-num story-num" data-num="03"></span>
+                <div class="frame-box">
+                    <div class="frame">
+                        <video class="lazy-video" loop muted playsinline preload="none" poster="{{POSTER}}" width="464" height="832">
+                            <source data-src="{{VIDEO_URL}}" type="video/mp4">
+                            Seu navegador não suporta vídeos.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="story" data-stage="4">
+            <div class="story-media reveal-mask">
+                <span class="sec-num story-num" data-num="04"></span>
+                <div class="frame-box">
+                    <div class="frame parallax-frame">
+                        <mede-img key="sobre3" alt="Atendimento Personalizado MEDE" sizes="(min-width: 1280px) 40vw, (min-width: 768px) 60vw, 100vw" class="parallax-img"></mede-img>
+                    </div>
+                </div>
+            </div>
+            <div class="story-text reveal">
+                <h2 class="title">
+                    Vamos Realizar <br><span class="title-em gold-gradient-text">Seu Sonho?</span>
+                </h2>
+                <div class="line-reveal"></div>
+                <p class="body-copy">
+                    Cada detalhe do seu lar merece ser <strong>único.</strong> Nossa equipe é preparada para transformar seu projeto em <strong>ambientes funcionais e sofisticados.</strong>
+                    Com atendimento <strong>exclusivo</strong> do início ao fim.
+                </p>
+                <div class="story-actions">
+                    <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                        <span>Faça seu orçamento</span>
+                    </a>
+                </div>
+            </div>
+        </article>
+
     </div>
 </section>
 
-<!-- DIFERENCIAIS -->
-<section id="diferenciais" class="section diferenciais">
-    <div class="container">
-        <ul class="diferenciais-list" data-reveal="list">
-            <li class="diferencial">
-                <h3 class="diferencial-title">Exclusividade</h3>
-                <p class="diferencial-copy">
+<section id="features-section" class="section section-features">
+    <div class="wrap">
+        <span class="sec-num sec-num--center" data-num="05"></span>
+        <div class="features-grid">
+
+            <div class="feature-item" style="--i: 0">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Exclusividade</h3>
+                <p class="feature-copy">
                     Somos especialistas em produzir mobiliários exclusivos e personalizados de alto padrão.
                 </p>
-            </li>
-            <li class="diferencial">
-                <h3 class="diferencial-title">+ De 30 Anos de História</h3>
-                <p class="diferencial-copy">
+            </div>
+
+            <div class="feature-item" style="--i: 1">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M5 3H19C20.1046 3 21 3.89543 21 5V8C21 10.2974 19.4684 12.2339 17.3741 12.8187C16.2618 15.305 14.3263 17.37 12 18.5635V21H16V23H8V21H12V18.5635C9.67374 17.37 7.73821 15.305 6.62592 12.8187C4.53165 12.2339 3 10.2974 3 8V5C3 3.89543 3.89543 3 5 3ZM17 11.2202C18.1834 10.6968 19 9.45632 19 8V5H17V11.2202ZM7 11.2202V5H5V8C5 9.45632 5.81664 10.6968 7 11.2202ZM12 16.8301C14.3362 15.7572 15.8915 13.4838 16.4786 11H7.5214C8.1085 13.4838 9.6638 15.7572 12 16.8301Z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">+ De 30 Anos de História</h3>
+                <p class="feature-copy">
                     Tradição e excelência em cada projeto executado no Rio de Janeiro.
                 </p>
-            </li>
-            <li class="diferencial">
-                <h3 class="diferencial-title">3 Anos de Garantia</h3>
-                <p class="diferencial-copy">
+            </div>
+
+            <div class="feature-item" style="--i: 2">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M23,12L20.56,9.22L20.9,5.54L17.29,4.72L15.4,1.54L12,3L8.6,1.54L6.71,4.72L3.1,5.53L3.44,9.21L1,12L3.44,14.78L3.1,18.47L6.71,19.29L8.6,22.47L12,21L15.4,22.46L17.29,19.28L20.9,18.46L20.56,14.78L23,12M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9L10,17Z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">3 Anos de Garantia</h3>
+                <p class="feature-copy">
                     Segurança total na tecnologia de construção, com materiais de excelência e acabamento perfeito.
                 </p>
-            </li>
-            <li class="diferencial">
-                <h3 class="diferencial-title">Transparência</h3>
-                <p class="diferencial-copy">
+            </div>
+
+            <div class="feature-item" style="--i: 3">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Transparência</h3>
+                <p class="feature-copy">
                     Aqui você acompanha o andamento do seu projeto em todas as etapas de fabricação. Do projeto à entrega.
                 </p>
-            </li>
-        </ul>
-    </div>
-</section>
-
-<!-- DEPOIMENTOS: os depoimentos são reais e vêm do widget Shapo (painel do Shapo,
-     widget 90902cd202d1d30c8685). Nunca invente nomes, notas ou textos. -->
-<section id="depoimentos" class="section depoimentos" aria-labelledby="depoimentos-title">
-    <div class="container">
-        <div class="depoimentos-head">
-            <p class="label">Depoimentos</p>
-            <h2 class="title" id="depoimentos-title" data-reveal="lines">O que dizem nossos clientes</h2>
-        </div>
-        <div class="shapo-slot">
-            <div id="shapo-widget-90902cd202d1d30c8685"></div>
-        </div>
-    </div>
-</section>
-
-<!-- CONTATO (fundo escuro) -->
-<section id="contato" class="section contato on-dark" aria-labelledby="contato-title">
-    <div class="container">
-        <p class="label contato-label">Atendimento Exclusivo</p>
-        <h2 class="contato-title" id="contato-title" data-reveal="lines">
-            Vamos criar algo <br> <span class="em">único juntos?</span>
-        </h2>
-        <div class="contato-foot">
-            <p class="contato-lead" data-reveal="fade">
-                Entre em contato para agendar um atendimento ou acompanhe nosso dia a dia e inspirações nas redes sociais.
-            </p>
-            <div class="actions">
-                <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-light">
-                    <span>Fale conosco</span>
-                    <svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-                <a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener noreferrer" class="btn-link">Siga no Instagram</a>
             </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="depoimentos" class="section section-depoimentos">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="sec-num sec-num--center" data-num="06"></span>
+            <p class="eyebrow text-mede-highlight">Depoimentos</p>
+            <h2 class="title">O que dizem nossos clientes</h2>
+            <div class="rule-center"></div>
+        </div>
+
+        <div class="shapo-slot reveal" style="--reveal-delay: 100ms">
+            <div id="shapo-widget-90902cd202d1d30c8685"></div>
         </div>
     </div>
 </section>
 </main>
 
-<footer class="footer on-dark">
-    <div class="container footer-grid">
-        <img src="img/logo-140.avif" alt="" width="140" height="127" class="footer-logo" data-deco loading="lazy" decoding="async">
-        <div class="footer-legal">
-            <p>&copy; <span data-year>{{YEAR}}</span> MEDE Marcenaria. Todos os direitos reservados.</p>
-            <span>CNPJ: 16.813.885/0001-88</span>
+<footer id="contato" class="footer on-dark">
+    <div class="hero-noise"></div>
+    <div class="footer-rings" aria-hidden="true"><span></span><span></span></div>
+
+    <div class="wrap footer-wrap">
+        <div class="footer-head reveal">
+            <span class="sec-num sec-num--center" data-num="07"></span>
+            <p class="eyebrow text-mede-gold">Atendimento Exclusivo</p>
+            <h2 class="title title--xl">
+                Vamos criar algo <br> <span class="title-em gold-gradient-text">único juntos?</span>
+            </h2>
+            <p class="footer-lead">
+                Entre em contato para agendar um atendimento ou acompanhe nosso dia a dia e inspirações nas redes sociais.
+            </p>
         </div>
-        <span class="footer-place">Rio de Janeiro, Brasil</span>
-        <div class="footer-credit">
-            <span>
-                Desenvolvido por Caíque Alonso
-            </span>
+
+        <div class="footer-actions">
+            <a href="{{WHATSAPP_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-wide">
+                <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                <span>Fale conosco</span>
+            </a>
+            <a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-wide">
+                <svg class="icon" aria-hidden="true"><use href="#icon-instagram"/></svg>
+                <span>Siga no Instagram</span>
+            </a>
+        </div>
+
+        <div class="footer-meta">
+            <div class="footer-meta-row">
+                <div class="footer-meta-legal">
+                    <p>&copy; <span data-year>{{YEAR}}</span> MEDE Marcenaria. Todos os direitos reservados.</p>
+                    <span>CNPJ: 16.813.885/0001-88</span>
+                </div>
+                <span>Rio de Janeiro, Brasil</span>
+            </div>
+
+            <div class="footer-credit">
+                <span>
+                    Desenvolvido por Caíque Alonso
+                </span>
+            </div>
         </div>
     </div>
 

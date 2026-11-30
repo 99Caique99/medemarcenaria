@@ -49,10 +49,10 @@ for (const [w, h] of process.argv.includes('--axe') ? [] : sizes) {
       .map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].slice(0, 3).join('.')} (${Math.round(el.getBoundingClientRect().right)}px)`);
     return { scrollWidth: document.documentElement.scrollWidth, vw, offenders };
   });
-  const ownErrors = errors.filter((e) => !/shapo|ERR_TUNNEL_CONNECTION_FAILED/i.test(e)); // ERR_TUNNEL: rede bloqueada no ambiente de teste
+  const ownErrors = errors.filter((e) => !/shapo/i.test(e));
   const ok = overflow.scrollWidth <= overflow.vw && !overflow.offenders.length && !ownErrors.length;
   if (!ok) problems++;
-  console.log(`${ok ? '✔' : '✘'} ${w}x${h}  scrollWidth=${overflow.scrollWidth}${overflow.offenders.length ? '  overflow: ' + overflow.offenders.join(', ') : ''}${ownErrors.length ? '  erros: ' + ownErrors.join(' | ') : ''}${errors.length > ownErrors.length ? `  (+${errors.length - ownErrors.length} erro(s) de rede externa: Shapo/Cloudinary)` : ''}`);
+  console.log(`${ok ? '✔' : '✘'} ${w}x${h}  scrollWidth=${overflow.scrollWidth}${overflow.offenders.length ? '  overflow: ' + overflow.offenders.join(', ') : ''}${ownErrors.length ? '  erros: ' + ownErrors.join(' | ') : ''}${errors.length > ownErrors.length ? `  (+${errors.length - ownErrors.length} erro(s) do Shapo)` : ''}`);
   await page.close();
 }
 
@@ -62,8 +62,7 @@ for (const [w, h] of [[375, 812], [1280, 800]]) {
   const page = await ctx.newPage();
   await page.goto(url, { waitUntil: 'load' });
   await scrollThrough(page);
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.waitForTimeout(2000); // espera as transições de reveal e do fundo terminarem
+  await page.waitForTimeout(2000); // espera as transições de reveal terminarem
   if (engine !== 'chrome') { await ctx.close(); continue; } // axe roda no Chrome
   const res = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
@@ -72,7 +71,7 @@ for (const [w, h] of [[375, 812], [1280, 800]]) {
   const v = res.violations;
   if (v.length) problems++;
   console.log(`${v.length ? '✘' : '✔'} axe ${w}px: ${v.length} violação(ões)`);
-  for (const x of v) console.log(`   [${x.impact}] ${x.id}: ${x.help} → ${x.nodes.slice(0, 4).map((n) => n.target.join(' ') + ' :: ' + (n.any[0]?.message ?? '')).join('\n      ')}`);
+  for (const x of v) console.log(`   [${x.impact}] ${x.id}: ${x.help} → ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
   await page.close();
 }
 

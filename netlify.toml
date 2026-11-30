@@ -18,27 +18,3 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
-
-# Fontes (nomes estáveis): cache de 1 ano
-[[headers]]
-  for = "/fonts/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000"
-
-# HTML sempre revalidado (o deploy novo aparece na hora)
-[[headers]]
-  for = "/index.html"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-# Segurança. A CSP libera scripts https porque o widget Shapo (depoimentos)
-# carrega recursos próprios; dá para restringir a domínios específicos depois
-# de conferir no DevTools do site no ar quais o Shapo usa.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-    X-Frame-Options = "SAMEORIGIN"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' https://res.cloudinary.com; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"

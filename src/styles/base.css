@@ -1,80 +1,42 @@
-@layer reset {
-  *, *::before, *::after { box-sizing: border-box; }
-  * { margin: 0; }
-  html { -webkit-text-size-adjust: none; text-size-adjust: none; }
-  img, picture, video, svg { display: block; max-width: 100%; }
-  img, video { height: auto; }
-  input, button, textarea, select { font: inherit; color: inherit; }
-  button { background: none; border: 0; padding: 0; }
-  a { color: inherit; text-decoration: none; }
-  p, h1, h2, h3 { overflow-wrap: break-word; }
-  ol, ul { list-style: none; padding: 0; }
-}
-
 @layer base {
   html {
-    scroll-padding-top: var(--header-h);
-    background: var(--c-bg);
+    /* Atualizado via JS com a altura real da navbar */
+    scroll-padding-top: var(--nav-h, 120px);
+    scrollbar-color: var(--color-mede-gold-deep) var(--color-mede-cream);
   }
+
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
-    html.lenis { scroll-behavior: auto; }
+    html.lenis { scroll-behavior: auto; } /* a inércia já vem do Lenis (src/js/smooth.js) */
   }
 
   body {
-    min-height: 100svh;
-    background: var(--page-bg);
-    color: var(--c-ink);
-    font-family: var(--ff-sans);
-    font-size: var(--fs-body);
-    font-weight: 400;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-mede-white);
+    color: var(--color-mede-brown);
     overflow-x: clip;
   }
 
-  h1, h2, h3 {
-    font-family: var(--ff-display);
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
-  .em { font-style: italic; }
-  p { text-wrap: pretty; }
-  strong { font-weight: 500; }
 
   :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+    outline: 2px solid var(--color-mede-highlight);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-mede-gold);
   }
 
-  ::selection { background: var(--c-ink); color: var(--c-bg); }
-
-  [hidden] { display: none !important; }
-}
-
-@layer utilities {
-  .skip-link {
-    position: fixed;
-    top: var(--space-3);
-    left: var(--space-3);
-    z-index: 200;
-    padding: var(--space-3) var(--space-4);
-    background: var(--c-ink);
-    color: var(--c-bg);
-    font-size: var(--fs-small);
-    transform: translateY(-200%);
-    &:focus-visible { transform: none; outline-color: var(--c-ink); }
+  ::selection {
+    background-color: var(--color-mede-brown);
+    color: var(--color-mede-gold);
   }
 
-  /* Rótulo: caixa alta pequena, tracking 0.14em */
-  .label {
-    font-size: var(--fs-label);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    line-height: 1.4;
-  }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--color-mede-cream); }
+  ::-webkit-scrollbar-thumb { background: var(--color-mede-gold-deep); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-mede-highlight); }
 }
