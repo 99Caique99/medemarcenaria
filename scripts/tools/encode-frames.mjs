@@ -31,7 +31,7 @@ async function encodeSeq(target) {
     let total = 0;
     for (const f of files) {
       const base = sharp(path.join(dir, f)).resize(w, h, { fit: 'cover' }).toColorspace('srgb');
-      const avif = await base.clone().avif({ quality: q, effort: 6, chromaSubsampling: '4:2:0' }).toBuffer();
+      const avif = await base.clone().avif({ quality: q, effort: 4, chromaSubsampling: '4:2:0' }).toBuffer();
       await fs.writeFile(path.join(out, f.replace('.png', '.avif')), avif);
       total += avif.length;
     }
