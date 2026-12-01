@@ -7,7 +7,7 @@ export function playIntro(gsap, SplitText) {
   const title = document.querySelector('.hero-title');
   const elapsed = performance.now() / 1000;
   const done = () => root.classList.remove('intro');
-  if (title && elapsed < 1.0) {
+  if (title && title.hasAttribute('data-split') && elapsed < 1.0) {
     title.classList.add('is-split');
     const split = SplitText.create(title, { type: 'lines', mask: 'lines', aria: 'auto' });
     gsap.from(split.lines, { yPercent: 105, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay: Math.max(0, 0.8 - elapsed) });

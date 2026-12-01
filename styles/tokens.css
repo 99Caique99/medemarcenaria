@@ -1,7 +1,12 @@
 @font-face {
-  font-family: "Jost";
-  src: url("/fonts/jost-300.woff2") format("woff2");
-  font-weight: 300; font-style: normal; font-display: swap;
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
 }
 @font-face {
   font-family: "Switzer";
@@ -11,8 +16,8 @@
 /* Fallbacks com métricas ajustadas para CLS ≈ 0 */
 @font-face {
   font-family: "Display Fallback";
-  src: local("Futura"), local("Century Gothic"), local("Arial"), local("Liberation Sans");
-  size-adjust: 94%; ascent-override: 106%; descent-override: 37%; line-gap-override: 0%;
+  src: local("Georgia"), local("Times New Roman"), local("Liberation Serif"), local("DejaVu Serif");
+  size-adjust: 108%; ascent-override: 100%; descent-override: 24%; line-gap-override: 0%;
 }
 @font-face {
   font-family: "Sans Fallback";
@@ -33,10 +38,10 @@
   --c-line: rgba(95, 85, 73, 0.22);
   --c-line-inverse: rgba(241, 227, 211, 0.18);
 
-  --font-display: "Jost", "Display Fallback", "Futura", sans-serif;
+  --font-display: "Playfair Display", "Display Fallback", Georgia, serif;
   --font-text: "Switzer", "Sans Fallback", system-ui, sans-serif;
 
-  --fs-h1: clamp(2.5rem, 1.1rem + 5.2vw, 6.75rem);
+  --fs-h1: clamp(2.4rem, 1.2rem + 4.4vw, 5.5rem);
   --fs-h2: clamp(2rem, 1.2rem + 3.2vw, 4.5rem);
   --fs-h3: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem);
   --fs-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);

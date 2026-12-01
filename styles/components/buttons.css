@@ -47,3 +47,5 @@
   55% { transform: scaleX(0); transform-origin: left; }
   100% { transform: scaleX(1); transform-origin: left; }
 }
+.btn-gold { background: rgba(249, 228, 183, 0.92); color: var(--c-ink-muted); border-color: var(--c-accent-soft); box-shadow: 0 0 20px rgba(249, 228, 183, 0.3); }
+@media (hover: hover) { .btn-gold:hover { background: #fff; } }
