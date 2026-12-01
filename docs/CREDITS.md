@@ -1,6 +1,6 @@
 # Créditos
 
-- **Instrument Serif** (Instrument Serif Project Authors), SIL Open Font License 1.1. Arquivos WOFF2 do pacote `@fontsource/instrument-serif`.
+- **Jost** (Owen Earl / indestructible type*), SIL Open Font License 1.1. Arquivo WOFF2 do pacote `@fontsource/jost`.
 - **Switzer** (Indian Type Foundry / Fontshare), Fontshare Free Font License. Arquivo WOFF2 do pacote `@carrot-kpi/switzer-font`.
 - **GSAP 3** (ScrollTrigger, SplitText), GreenSock, licença padrão "no charge".
 - **Lenis**, darkroom.engineering, MIT.
