@@ -544,24 +544,30 @@ for i in range(3):
     hinge_left = (i == 0)
     door_specs.append((xa, xb, hinge_left))
     xa = xb + GAP
-CAVA_W, CAVA_D = 0.030, 0.011
 for i, (xa, xb, hinge_left) in enumerate(door_specs):
     hx = xa if hinge_left else xb
     pivot_loc = (hx, dy1, dz0)
     pivot = empty(f"porta.{i + 1}.eixo", pivot_loc, ROOT)
-    # perfil (x, y) da porta, com cava vertical usinada no lado de abertura
-    if hinge_left:
-        x_open = xb
-        prof = [(xa, dy0 + CAVA_D), (xa, dy1), (xb, dy1), (xb, dy0 + CAVA_D),
-                (xb - CAVA_W, dy0 + CAVA_D), (xb - CAVA_W, dy0)]
-        prof = [(xa, dy0), (xb - CAVA_W, dy0), (xb - CAVA_W, dy0 + CAVA_D), (xb, dy0 + CAVA_D), (xb, dy1), (xa, dy1)]
-    else:
-        prof = [(xa, dy0 + CAVA_D), (xa + CAVA_W, dy0 + CAVA_D), (xa + CAVA_W, dy0), (xb, dy0), (xb, dy1), (xa, dy1)]
+    # porta lisa; o puxador é uma barra de bronze aplicada no lado de abertura
+    prof = [(xa, dy0), (xb, dy0), (xb, dy1), (xa, dy1)]
     prof = [(x - pivot_loc[0], y - pivot_loc[1]) for x, y in prof]
     bm = prism_bm(prof, "z", 0.0, dz1 - dz0)
     wood_uv(bm, pivot_loc, "z", 0.0)       # mesmo deslocamento: veio contínuo
     door = mesh_obj(f"porta.{i + 1}", bm, M_FREIJO, pivot, bevel=0.0013)
     set_var(door, 0.0)
+    # puxador barra: bronze champanhe escovado, 12 x 22 mm, 1,1 m, afastado 30 mm da porta
+    # por duas colunas de 12 mm; centrado na altura da mão
+    x_open = (xb - pivot_loc[0]) if hinge_left else (xa - pivot_loc[0])
+    hxc = x_open - 0.048 * (1 if hinge_left else -1)
+    yf = dy0 - pivot_loc[1]                       # face frontal (local)
+    hz0, hz1 = 0.52, 1.62
+    bar = box_bm(hxc - 0.006, yf - 0.030 - 0.022, hz0, hxc + 0.006, yf - 0.030, hz1)
+    mesh_obj(f"porta.{i + 1}.puxador", bar, M_BRONZE, pivot, bevel=0.0035)
+    for zc in (hz0 + 0.09, hz1 - 0.09):
+        bmp = bmesh.new()
+        bmesh.ops.create_cone(bmp, cap_ends=True, segments=32, radius1=0.006, radius2=0.006, depth=0.032,
+                              matrix=Matrix.Translation((hxc, yf - 0.016, zc)) @ Matrix.Rotation(math.radians(90), 4, "X"))
+        mesh_obj(f"porta.{i + 1}.puxador.coluna", bmp, M_BRONZE, pivot, bevel=0)
     # dobradiças caneco no verso da porta
     for k, hz in enumerate((0.12, 0.86, 1.62, dz1 - dz0 - 0.12)):
         cx = (0.022 + 0.0175) * (1 if hinge_left else -1)
