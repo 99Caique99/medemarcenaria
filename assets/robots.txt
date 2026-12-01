@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://medemarcenaria.netlify.app/sitemap.xml
