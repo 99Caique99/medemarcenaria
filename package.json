@@ -1,0 +1,21 @@
+{
+  "name": "mede-marcenaria",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/tools/postbuild.mjs && node scripts/tools/check-budget.mjs && node scripts/tools/content-lock.mjs --check dist/index.html",
+    "preview": "vite preview --port 4173 --strictPort",
+    "frames": "node scripts/tools/encode-frames.mjs",
+    "content-lock": "node scripts/tools/content-lock.mjs --extract"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "lenis": "1.3.30"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6",
+    "vite": "8.3.8"
+  }
+}

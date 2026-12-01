@@ -1,0 +1,49 @@
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  min-height: 44px;
+  padding: 1.1rem 2rem;
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: 1px;
+  transition: background-color var(--d-ui) var(--ease-out), color var(--d-ui) var(--ease-out), border-color var(--d-ui) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::after {
+  content: "";
+  width: 1.1rem; height: 1px; background: currentColor;
+  transition: transform var(--d-ui) var(--ease-out);
+}
+.btn-compact { padding: 0.8rem 1.25rem; }
+.btn-compact::after { display: none; }
+.btn-large { padding: 1.4rem 2.5rem; }
+.btn-primary { background: var(--c-ink); color: var(--c-ink-inverse); }
+.btn-light { background: var(--c-ink-inverse); color: var(--c-bg-dark); }
+.btn-outline { border-color: var(--c-line-inverse); color: var(--c-ink-inverse); }
+.btn:active, .btn-text:active, .nav-link:active { opacity: 0.85; }
+
+.btn-text {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  font-size: var(--fs-label); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.btn-text::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0.7rem; height: 1px; background: currentColor;
+  transform-origin: right; transition: transform var(--d-ui) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover { background: #463c33; }
+  .btn-light:hover { background: var(--c-accent-soft); }
+  .btn-outline:hover { border-color: var(--c-ink-inverse); }
+  .btn:hover::after { transform: translateX(4px); }
+  .btn-text:hover::after { animation: underline-swap 0.9s var(--ease-in-out); }
+}
+@keyframes underline-swap {
+  0% { transform: scaleX(1); transform-origin: right; }
+  45% { transform: scaleX(0); transform-origin: right; }
+  55% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}

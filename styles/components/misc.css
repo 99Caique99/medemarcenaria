@@ -1,0 +1,37 @@
+/* Abertura (só na primeira visita da sessão) */
+.intro-curtain { display: none; }
+.motion.intro .intro-curtain {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center;
+  background: var(--c-bg);
+}
+.intro-logo { width: 120px; height: auto; }
+.motion.intro .intro-logo { clip-path: inset(100% 0 0 0); }
+
+/* CTA flutuante (celular, depois da cena) */
+.floating-cta { display: none; }
+@media (max-width: 899px) {
+  .js .floating-cta {
+    display: inline-flex; position: fixed; z-index: 40;
+    right: var(--margin); bottom: calc(1rem + env(safe-area-inset-bottom));
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity var(--d-ui) var(--ease-out), transform var(--d-ui) var(--ease-out), visibility 0s linear var(--d-ui);
+  }
+  .js .floating-cta.is-visible { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d-ui) var(--ease-out), transform var(--d-ui) var(--ease-out); }
+}
+
+/* Botão de pausa do vídeo */
+.video-toggle {
+  position: absolute; right: 1rem; bottom: 1rem; width: 44px; height: 44px;
+  display: grid; place-items: center; color: var(--c-ink-inverse);
+  background: rgba(30, 26, 22, 0.55); border: 1px solid var(--c-line-inverse); border-radius: 1px;
+}
+.video-toggle-icon { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+.video-toggle[aria-pressed="true"] .video-toggle-icon {
+  border: 0; width: 0; height: 0; border-left: 10px solid currentColor;
+  border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
+.video-toggle[hidden] { display: none; }
+
+/* Segurança: se o JS da abertura não rodar, a cortina sai sozinha */
+.motion.intro .intro-curtain { animation: curtain-safety 0.01s linear 3.5s forwards; }
+@keyframes curtain-safety { to { visibility: hidden; } }

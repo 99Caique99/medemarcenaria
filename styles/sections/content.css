@@ -1,0 +1,72 @@
+/* Sobre e Atendimento: imagem grande + texto em coluna estreita */
+.split .grid { align-items: center; row-gap: 3rem; }
+.split-media { grid-column: 1 / -1; aspect-ratio: 4 / 5; margin-inline: calc(var(--margin) * -1); }
+.split-copy { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 1.75rem; }
+@media (min-width: 768px) {
+  .split-media { margin-inline: 0; grid-column: 1 / 5; }
+  .split-copy { grid-column: 5 / -1; }
+  .split--reverse .split-copy { grid-column: 1 / 5; grid-row: 1; }
+  .split--reverse .split-media { grid-column: 5 / -1; grid-row: 1; }
+}
+@media (min-width: 1024px) {
+  .split-media { grid-column: 1 / 7; max-height: 82svh; justify-self: stretch; }
+  .split-copy { grid-column: 8 / 12; }
+  .split--reverse .split-copy { grid-column: 2 / 6; }
+  .split--reverse .split-media { grid-column: 7 / 13; transform: translateY(7vh); }
+}
+
+/* Projetos (escuro) */
+.projects { align-items: center; text-align: center; gap: clamp(3rem, 6vh, 5rem); padding-inline: var(--margin); }
+.projects-head { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; max-width: 64rem; }
+.projects-head .body { max-width: 46ch; }
+.projects-video { width: min(78vw, 26rem); aspect-ratio: 464 / 832; }
+@media (min-width: 900px) { .projects-video { width: min(30vw, 28rem); } }
+
+/* Diferenciais: lista editorial com hairlines */
+.features .feature-list {
+  width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--margin);
+  border-top: 1px solid var(--c-line);
+}
+.feature {
+  display: grid; gap: 1rem; padding-block: clamp(1.75rem, 4vh, 3rem);
+  border-bottom: 1px solid var(--c-line);
+  transition: border-color var(--d-ui) var(--ease-out);
+}
+.feature .h3 { transition: transform var(--d-ui) var(--ease-out); }
+@media (min-width: 768px) {
+  .feature { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  .feature .h3 { grid-column: 1 / 6; }
+  .feature .body { grid-column: 6 / -1; }
+}
+@media (min-width: 1024px) {
+  .feature { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .feature .h3 { grid-column: 1 / 8; }
+  .feature .body { grid-column: 9 / 13; }
+}
+@media (hover: hover) {
+  .feature:hover { border-bottom-color: var(--c-ink-muted); }
+  .feature:hover .h3 { transform: translateX(8px); }
+}
+
+/* Depoimentos */
+.testimonials { align-items: center; text-align: center; gap: 3rem; padding-inline: var(--margin); }
+.testimonials-head { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.shapo-slot { width: 100%; max-width: 72rem; }
+.shapo-slot:empty, .shapo-slot > div:empty { min-height: 0; }
+
+/* Contato (escuro) */
+.contact { align-items: flex-start; gap: 2rem; padding-inline: var(--margin); max-width: calc(var(--max)); margin-inline: auto; width: 100%; }
+.contact-title { font-size: clamp(2.75rem, 1rem + 7.6vw, 10rem); line-height: 0.95; max-width: 12ch; }
+.contact-actions { display: grid; gap: 1rem; width: 100%; margin-top: 1rem; }
+@media (min-width: 640px) { .contact-actions { display: flex; width: auto; } }
+.contact-actions .btn { width: 100%; }
+@media (min-width: 640px) { .contact-actions .btn { width: auto; } }
+
+/* Rodapé */
+.site-footer { padding: 2.5rem var(--margin) calc(2.5rem + env(safe-area-inset-bottom)); font-size: 0.8125rem; color: var(--c-ink-inverse-muted); }
+.footer-grid {
+  max-width: var(--max); margin-inline: auto; padding-top: 2rem; border-top: 1px solid var(--c-line-inverse);
+  display: grid; gap: 1rem;
+}
+.footer-legal { display: grid; gap: 0.25rem; }
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } .footer-grid > :last-child { text-align: right; } }

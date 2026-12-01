@@ -1,0 +1,21 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+main > section, .site-footer { position: relative; }
+.split, .projects, .features, .testimonials, .contact {
+  min-height: 100svh;
+  padding-block: var(--space-section);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.media { position: relative; overflow: hidden; background-color: var(--ph, #c9b8a3); }
+.media-inner { position: relative; height: 100%; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; }
