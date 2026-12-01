@@ -27,7 +27,7 @@ async function encodeSeq(target) {
   await fs.rm(out, { recursive: true, force: true });
   await fs.mkdir(out, { recursive: true });
   const [w, h] = SIZE[target];
-  for (let q = 48; q >= 28; q -= 4) {
+  for (let q = 66; q >= 28; q -= 4) {
     let total = 0;
     for (const f of files) {
       const base = sharp(path.join(dir, f)).resize(w, h, { fit: 'cover' }).toColorspace('srgb');

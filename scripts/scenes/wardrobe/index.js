@@ -51,10 +51,23 @@ export function initScene({ motion, gsap, ScrollTrigger } = {}) {
   mq.addEventListener('change', () => { useSequence(); ScrollTrigger.refresh(); });
   useSequence();
 
-  new IntersectionObserver(([e]) => {
-    near = e.isIntersecting;
-    if (near) loader.start();
-  }, { rootMargin: PRELOAD_MARGIN }).observe(section);
+  // Nada da cena no carregamento inicial: só depois do load e da primeira interação
+  // (ou de 2,5 s ociosos), e só com a seção a até 2 viewports.
+  let armed = false;
+  const arm = () => {
+    if (armed) return;
+    armed = true;
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach((ev) => removeEventListener(ev, arm));
+    new IntersectionObserver(([e]) => {
+      near = e.isIntersecting;
+      if (near) loader.start();
+    }, { rootMargin: PRELOAD_MARGIN }).observe(section);
+  };
+  const whenLoaded = (fn) => (document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true }));
+  whenLoaded(() => {
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, arm, { passive: true, once: true }));
+    setTimeout(arm, 2500);
+  });
   new IntersectionObserver(([e]) => { active = e.isIntersecting; if (active) request(); }).observe(section);
 
   window.addEventListener('resize', () => { player.resize(); request(); }, { passive: true });

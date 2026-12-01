@@ -8,7 +8,7 @@ export function createPlayer(canvas) {
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const r = canvas.getBoundingClientRect();
+    const r = (canvas.offsetWidth ? canvas : canvas.parentElement).getBoundingClientRect();
     w = Math.max(1, Math.round(r.width * dpr));
     h = Math.max(1, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; last = ''; }
