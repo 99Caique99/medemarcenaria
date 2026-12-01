@@ -44,12 +44,17 @@ Contraste validado com axe/Lighthouse nos dois fundos (Accessibility 100).
 
 ## Tipografia
 
-- Display: **Instrument Serif** (regular + itálico). Itálico em no máximo uma palavra por título.
+- Display: **Playfair Display** (regular + itálico), a mesma fonte do site original. O Caíque
+  rejeitou a Instrument Serif ("cara de IA") e pediu o hero da primeira versão.
 - Texto/UI: **Switzer** 400.
-- Três arquivos WOFF2 self-hosted (≈ 58 KB). O briefing pede 400/500 para o texto, mas também
-  limita a 3 arquivos: o peso 500 ficou de fora e os rótulos usam 400 em caixa alta com tracking.
-- O subset latin cobre todo o português; latin-ext não foi necessário.
-- Fallbacks com `size-adjust` para CLS ≈ 0. Só a display do H1 tem preload.
+- Três arquivos WOFF2 self-hosted (≈ 59 KB), subset latin. Fallbacks com `size-adjust`.
+
+## Hero
+
+Desenho da primeira versão do site, a pedido do Caíque: foto em tela cheia com véu marrom
+(rgba 95,85,73 de 0,2 a 0,9), fio dourado, "Design Sob Medida" com tracking 0,4em, título branco
+com "entregando excelência" em itálico com gradiente dourado, botão dourado e "Descubra" no rodapé
+da dobra. Os textos continuam os da versão de 10/fev (content lock).
 
 ## Layout
 
@@ -65,8 +70,8 @@ direita, deslocada) → Diferenciais (lista editorial) → Depoimentos → Conta
   pé) e um container `position: sticky`; isso reserva o espaço desde o primeiro paint (CLS 0) sem
   depender do pin do ScrollTrigger.
 - Móvel: 2600 × 2000 × 600 mm, caixa 18 mm, fundo 6 mm, gavetas 15 mm, rodapé recuado 100/50 mm,
-  divisória, maleiro, cabideiro oval em bronze, 3 gavetas, 5 prateleiras, 3 portas de giro com 4
-  dobradiças caneco de 35 mm cada, frestas de 3 mm, bevel de 1,2–1,3 mm com 3 segmentos e harden
+  divisória, maleiro, cabideiro oval em bronze, 3 gavetas, 5 prateleiras, 3 portas de giro lisas com puxador
+  em barra de bronze (1,1 m, afastado 30 mm) e 4 dobradiças caneco de 35 mm cada, frestas de 3 mm, bevel de 1,2–1,3 mm com 3 segmentos e harden
   normals, fita de LED 2700K sob o maleiro.
 - Madeira: **freijó**. Lâmina brasileira de tom mel dourado, veio reto e longo. Conversa com o
   dourado e o creme da marca, é nobre sem escurecer o ambiente e o veio reto atravessa as três
@@ -82,6 +87,9 @@ direita, deslocada) → Diferenciais (lista editorial) → Depoimentos → Conta
 
 ## Ideias descartadas
 
+- **Cava vertical nas portas** (versão anterior): trocada pelo puxador em barra a pedido do Caíque.
+- **Guarda-roupa embutido em nicho**: a parede ficava 10 cm à frente das portas; agora o móvel
+  avança 7 cm além da parede, para as portas ganharem destaque.
 - **Puxador em cava no topo das portas**: as portas vão do piso ao teto (2,5 m); uma cava no topo
   ficaria fora do alcance da mão e denunciaria o render para qualquer marceneiro. A cava foi usinada
   na vertical, no lado de abertura de cada porta (o padrão de armários piso-teto de alto padrão).
