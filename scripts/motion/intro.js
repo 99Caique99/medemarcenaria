@@ -1,27 +1,17 @@
-// Abertura (substitui preloader): logo por máscara, cortina sobe, hero entra. ≤ 1.8s.
+// Abertura: cortina, logo, zoom do hero e fades são CSS (começam no primeiro paint).
+// Aqui o JS só acrescenta as linhas mascaradas do H1, se chegar a tempo.
 export function playIntro(gsap, SplitText) {
   const root = document.documentElement;
-  const curtain = document.querySelector('.intro-curtain');
-  const logo = curtain?.querySelector('.intro-logo');
-  const heroImg = document.querySelector('[data-hero-image]');
+  if (!root.classList.contains('intro')) return Promise.resolve();
+  try { sessionStorage.setItem('mede-intro', '1'); } catch (e) { /* sem storage: abre sempre */ }
   const title = document.querySelector('.hero-title');
-  const fades = document.querySelectorAll('[data-hero-fade]');
-  const first = root.classList.contains('intro');
-
-  const split = first && title ? SplitText.create(title, { type: 'lines', mask: 'lines', aria: 'auto' }) : null;
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  if (first && curtain) {
-    try { sessionStorage.setItem('mede-intro', '1'); } catch (e) { /* sem storage: abre sempre */ }
-    tl.to(logo, { clipPath: 'inset(0% 0 0 0)', duration: 0.6, ease: 'power3.out' })
-      .to(curtain, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, 0.45)
-      .set(curtain, { display: 'none' });
+  const elapsed = performance.now() / 1000;
+  const done = () => root.classList.remove('intro');
+  if (title && elapsed < 1.0) {
+    title.classList.add('is-split');
+    const split = SplitText.create(title, { type: 'lines', mask: 'lines', aria: 'auto' });
+    gsap.from(split.lines, { yPercent: 105, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay: Math.max(0, 0.8 - elapsed) });
   }
-  if (first) {
-    const t0 = 0.7;
-    if (heroImg) tl.fromTo(heroImg, { scale: 1.12 }, { scale: 1, duration: 1.1, ease: 'power3.out' }, t0);
-    if (split) tl.from(split.lines, { yPercent: 105, duration: 0.9, stagger: 0.08 }, t0 + 0.1);
-    if (fades.length) tl.from(fades, { opacity: 0, duration: 0.6, ease: 'power2.out' }, t0 + 0.45);
-  }
-  tl.add(() => root.classList.remove('intro'));
-  return tl.then ? tl.then() : Promise.resolve();
+  return new Promise((resolve) => setTimeout(() => { resolve(); }, Math.max(0, 1800 - elapsed * 1000)))
+    .then(() => setTimeout(done, 200));
 }

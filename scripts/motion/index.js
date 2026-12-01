@@ -26,6 +26,7 @@ export async function initMotion() {
   }
   initAnchors(lenis);
 
+  const intro = playIntro(gsap, SplitText);
   await document.fonts?.ready;
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -39,6 +40,6 @@ export async function initMotion() {
   const { initScene } = await import('../scenes/wardrobe/index.js');
   initScene({ motion: true, gsap, ScrollTrigger });
 
-  await playIntro(gsap, SplitText);
+  await intro;
   ScrollTrigger.refresh();
 }

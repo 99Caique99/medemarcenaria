@@ -1,11 +1,19 @@
-/* Abertura (só na primeira visita da sessão) */
+/* Abertura (só na primeira visita da sessão): CSS puro, não espera o JS. Total 1.8s. */
 .intro-curtain { display: none; }
 .motion.intro .intro-curtain {
   position: fixed; inset: 0; z-index: 90; display: grid; place-items: center;
   background: var(--c-bg);
+  animation: curtain-up 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.5s both;
 }
 .intro-logo { width: 120px; height: auto; }
-.motion.intro .intro-logo { clip-path: inset(100% 0 0 0); }
+.motion.intro .intro-logo { animation: logo-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.motion.intro [data-hero-image] { animation: hero-zoom 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+.motion.intro [data-hero-fade] { animation: fade-in 0.6s ease-out 1.05s both; }
+.motion.intro .hero-title:not(.is-split) { animation: fade-in 0.5s ease-out 1.1s both; }
+@keyframes curtain-up { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@keyframes logo-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hero-zoom { from { transform: scale(1.12); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* CTA flutuante (celular, depois da cena) */
 .floating-cta { display: none; }
@@ -32,6 +40,3 @@
 }
 .video-toggle[hidden] { display: none; }
 
-/* Segurança: se o JS da abertura não rodar, a cortina sai sozinha */
-.motion.intro .intro-curtain { animation: curtain-safety 0.01s linear 3.5s forwards; }
-@keyframes curtain-safety { to { visibility: hidden; } }
