@@ -9,8 +9,9 @@
 }
 main > section, .site-footer { position: relative; }
 .split, .projects, .features, .testimonials, .contact {
+  /* cada dobra ocupa exatamente a altura da tela (pedido do Caíque); o conteúdo é dimensionado para caber */
   min-height: 100svh;
-  padding-block: var(--space-section);
+  padding-block: calc(var(--header-h) + clamp(1rem, 3vh, 2.5rem)) clamp(1.5rem, 5vh, 4rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
