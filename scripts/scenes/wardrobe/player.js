@@ -1,5 +1,7 @@
 // Canvas 2D: desenha o quadro no modo cover, com crossfade entre quadros vizinhos.
 // Só redesenha quando o quadro (ou a mistura) muda.
+const COARSE = window.matchMedia('(pointer: coarse)').matches;
+
 export function createPlayer(canvas) {
   const ctx = canvas.getContext('2d', { alpha: false });
   let w = 0;
@@ -7,12 +9,13 @@ export function createPlayer(canvas) {
   let last = '';
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // celular: no máximo 1,5x (o quadro tem 720 px de largura; mais que isso só custa GPU)
+    const dpr = Math.min(window.devicePixelRatio || 1, COARSE ? 1.5 : 2);
     const r = (canvas.offsetWidth ? canvas : canvas.parentElement).getBoundingClientRect();
     w = Math.max(1, Math.round(r.width * dpr));
     h = Math.max(1, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; last = ''; }
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = COARSE ? 'medium' : 'high';
   }
 
   function cover(bmp, alpha) {
@@ -27,9 +30,12 @@ export function createPlayer(canvas) {
     const n = loader.frames.length;
     if (!n) return false;
     const f = Math.max(0, Math.min(1, progress)) * (n - 1);
-    let a = Math.floor(f);
+    // celular: quadro mais próximo, sem crossfade (uma só pintura por quadro; o dobro de fluidez
+    // com CPU lenta). Computador: crossfade entre vizinhos.
+    let a = COARSE ? Math.round(f) : Math.floor(f);
     let b = Math.min(n - 1, a + 1);
-    let mix = f - a;
+    let mix = COARSE ? 0 : f - a;
+    loader.setFocus?.(Math.round(f));
     const ia = loader.nearest(a);
     if (ia < 0) return false;
     const ib = loader.frames[b] ? b : ia;

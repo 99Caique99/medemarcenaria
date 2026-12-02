@@ -8,4 +8,5 @@ export const SEQUENCES = {
 };
 export const PORTRAIT_QUERY = '(orientation: portrait) and (max-width: 900px)';
 export const PRELOAD_MARGIN = '200% 0px';
-export const SCRUB = 0.8;
+// no toque o scroll nativo já tem inércia: suavização curta para a cena responder ao dedo
+export const SCRUB = window.matchMedia('(pointer: coarse)').matches ? 0.25 : 0.8;
