@@ -1,6 +1,6 @@
 // Cena do guarda-roupa: sequência renderizada tocada pelo scroll num canvas 2D.
 // Sem motion (reduced-motion, sem JS, erro): foto parada do quadro final.
-import { SEQUENCES, PORTRAIT_QUERY, PRELOAD_MARGIN, SCRUB } from './config.js';
+import { SEQUENCES, PORTRAIT_QUERY, PRELOAD_MARGIN, SCRUB, PHONE_QUERY } from './config.js';
 import { createLoader } from './loader.js';
 import { createPlayer } from './player.js';
 
@@ -8,7 +8,7 @@ const COARSE = window.matchMedia('(pointer: coarse)').matches;
 
 export function initScene({ motion, gsap, ScrollTrigger } = {}) {
   const section = document.querySelector('[data-scene]');
-  if (!section) return () => {};
+  if (!section || window.matchMedia(PHONE_QUERY).matches) return () => {};
   const canvas = section.querySelector('[data-scene-canvas]');
   const shade = section.querySelector('[data-scene-shade]');
 

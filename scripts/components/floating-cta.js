@@ -1,8 +1,10 @@
-// Celular: depois da cena do guarda-roupa, aparece o mesmo "Orçamento" no canto.
+// Celular: depois do hero, aparece o mesmo "Orçamento" no canto.
 // Some quando o Contato está visível.
 export function initFloatingCta() {
   const btn = document.querySelector('[data-floating-cta]');
-  const scene = document.querySelector('[data-scene]');
+  // sem a cena (celular), o botão aparece depois do hero
+  const sceneEl = document.querySelector('[data-scene]');
+  const scene = sceneEl && sceneEl.offsetParent !== null ? sceneEl : document.getElementById('inicio');
   const contact = document.getElementById('contato');
   if (!btn || !scene || !contact) return () => {};
   let afterScene = false;
