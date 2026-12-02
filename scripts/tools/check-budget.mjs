@@ -56,9 +56,9 @@ check('Carregamento inicial', initial, 450 * KB);
 for (const [seq, limit] of [['desktop', 3.5 * KB * KB], ['mobile', 2 * KB * KB]]) {
   let total = 0;
   try {
-    for (const f of await fs.readdir(`dist/scene/${seq}`)) if (f.endsWith('.avif')) total += (await read(`scene/${seq}/${f}`)).length;
+    for (const f of await fs.readdir(`dist/scene/${seq}`)) if (f.endsWith(seq === 'mobile' ? '.webp' : '.avif')) total += (await read(`scene/${seq}/${f}`)).length;
   } catch { /* sem quadros ainda */ }
-  check(`Sequência ${seq} (AVIF)`, total, limit);
+  check(`Sequência ${seq}`, total, limit);
 }
 
 console.table(rows.map(([a, b, c, d]) => ({ item: a, atual: b, limite: c, status: d })));

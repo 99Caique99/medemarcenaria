@@ -17,7 +17,31 @@ async function list(dir) {
   } catch { return []; }
 }
 
+// Celular: metade dos quadros, 540 × 960, WebP (decodifica bem mais rápido que AVIF em CPU de
+// celular). Todos ficam decodificados na memória (≈ 114 MB), então rolar não decodifica nada.
+async function encodeMobile() {
+  const dir = path.join(SRC, 'mobile');
+  const files = await list(dir);
+  if (!files.length) { console.log(`[frames] mobile: nenhum PNG em ${dir}`); return 0; }
+  const pick = files.filter((_, i) => i % 2 === 0);
+  if (pick[pick.length - 1] !== files[files.length - 1]) pick[pick.length - 1] = files[files.length - 1];
+  const out = path.join(OUT, 'mobile');
+  await fs.rm(out, { recursive: true, force: true });
+  await fs.mkdir(out, { recursive: true });
+  let total = 0;
+  for (const [i, f] of pick.entries()) {
+    const buf = await sharp(path.join(dir, f)).resize(540, 960, { fit: 'cover' }).toColorspace('srgb')
+      .webp({ quality: 72, effort: 5 }).toBuffer();
+    await fs.writeFile(path.join(out, `${String(i + 1).padStart(4, '0')}.webp`), buf);
+    total += buf.length;
+  }
+  console.log(`[frames] mobile: ${pick.length} quadros WebP 540x960 = ${KB(total)} (limite ${KB(BUDGET.mobile)})`);
+  if (total > BUDGET.mobile) throw new Error('mobile: acima do orçamento');
+  return pick.length;
+}
+
 async function encodeSeq(target) {
+  if (target === 'mobile') return encodeMobile();
   const dir = path.join(SRC, target);
   const files = await list(dir);
   if (!files.length) { console.log(`[frames] ${target}: nenhum PNG em ${dir}`); return 0; }

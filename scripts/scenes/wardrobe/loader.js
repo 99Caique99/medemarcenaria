@@ -41,7 +41,7 @@ export function createLoader(seq, onFrame) {
 
   const url = (i) => `${seq.path}${String(i + 1).padStart(4, '0')}.${ext}?v=${seq.v}`;
   const allowed = (i) => i % stride === 0 || i === n - 1;
-  const keep = (i) => i === 0 || i === n - 1 || Math.abs(i - focus) <= WINDOW;
+  const keep = (i) => seq.keepAll || i === 0 || i === n - 1 || Math.abs(i - focus) <= WINDOW;
 
   async function decode(i) {
     if (frames[i] || decoding.has(i) || !blobs[i] || stopped || !keep(i)) return;
@@ -104,7 +104,7 @@ export function createLoader(seq, onFrame) {
     async start() {
       if (started || !n) return;
       started = true;
-      ext = await pickFormat();
+      ext = seq.ext || await pickFormat();
       await Promise.all([fetchFrame(0), fetchFrame(n - 1)]);
       const seen = new Set([0, n - 1]);
       for (const step of [8, 4, 1]) {

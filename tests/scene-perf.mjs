@@ -14,7 +14,7 @@ const box = await page.$eval('[data-scene]', (s) => ({ top: s.offsetTop, h: s.of
 await page.evaluate((y) => scrollTo(0, y), box.top - 900);
 await page.waitForTimeout(4000);
 const cdp = await ctx.newCDPSession(page);
-await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.RATE || 4) });
 const r = await page.evaluate(async ({ top, h }) => {
   const gaps = []; let last = performance.now();
   const end = top + h - innerHeight;

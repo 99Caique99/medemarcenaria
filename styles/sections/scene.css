@@ -11,7 +11,7 @@
 /* Com o player ativo: seção alta e conteúdo preso no topo (sticky reserva a altura desde o primeiro paint) */
 .motion .scene { height: 500svh; }
 .motion .scene-sticky { position: sticky; top: 0; }
-@media (max-width: 900px) and (orientation: portrait) { .motion .scene { height: 350svh; } }
+@media (max-width: 900px) and (orientation: portrait) { .motion .scene { height: 260svh; } }
 .scene.is-playing .scene-canvas { display: block; }
 .scene.is-playing .scene-still { opacity: 0; transition: opacity 0.6s var(--ease-out); }
 .scene.is-fallback { height: 100svh; }

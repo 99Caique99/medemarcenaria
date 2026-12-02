@@ -4,6 +4,8 @@ import { SEQUENCES, PORTRAIT_QUERY, PRELOAD_MARGIN, SCRUB } from './config.js';
 import { createLoader } from './loader.js';
 import { createPlayer } from './player.js';
 
+const COARSE = window.matchMedia('(pointer: coarse)').matches;
+
 export function initScene({ motion, gsap, ScrollTrigger } = {}) {
   const section = document.querySelector('[data-scene]');
   if (!section) return () => {};
@@ -77,7 +79,9 @@ export function initScene({ motion, gsap, ScrollTrigger } = {}) {
     start: 'top top',
     end: 'bottom bottom',
     scrub: SCRUB,
-    onUpdate(self) { progress = self.progress; request(); },
+    // celular: a montagem só avança; montado, fica montado ao rolar para cima (pedido do Caíque).
+    // computador: monta e desmonta com a rolagem.
+    onUpdate(self) { progress = COARSE ? Math.max(progress, self.progress) : self.progress; request(); },
   });
   // O pin solta: a imagem escurece levemente enquanto a próxima seção sobe.
   gsap.fromTo(shade, { opacity: 0 }, {
