@@ -27,13 +27,14 @@ const WINDOW = COARSE ? 10 : 24;
 
 export function createLoader(seq, onFrame) {
   const n = seq.count;
+  const first = seq.first || 0;
   const frames = new Array(n).fill(null);   // ImageBitmap decodificado (janela)
   const blobs = new Array(n).fill(null);    // arquivo comprimido
   const stride = saveDataMode() ? 4 : 1;
   let started = false;
   let stopped = false;
   let ext = 'avif';
-  let focus = 0;
+  let focus = first;
   let dir = 1;
   const queue = [];
   const fetching = new Set();
@@ -41,7 +42,7 @@ export function createLoader(seq, onFrame) {
 
   const url = (i) => `${seq.path}${String(i + 1).padStart(4, '0')}.${ext}?v=${seq.v}`;
   const allowed = (i) => i % stride === 0 || i === n - 1;
-  const keep = (i) => seq.keepAll || i === 0 || i === n - 1 || Math.abs(i - focus) <= WINDOW;
+  const keep = (i) => i >= first && (seq.keepAll || i === first || i === n - 1 || Math.abs(i - focus) <= WINDOW);
 
   async function decode(i) {
     if (frames[i] || decoding.has(i) || !blobs[i] || stopped || !keep(i)) return;
@@ -52,7 +53,7 @@ export function createLoader(seq, onFrame) {
       frames[i] = bmp;
       onFrame(i);
     } catch (err) {
-      if (i === 0) onFrame(-1, err);
+      if (i === first) onFrame(-1, err);
     } finally {
       decoding.delete(i);
     }
@@ -67,7 +68,7 @@ export function createLoader(seq, onFrame) {
       blobs[i] = await res.blob();
       decode(i);
     } catch (err) {
-      if (i === 0) onFrame(-1, err);
+      if (i === first) onFrame(-1, err);
     } finally {
       fetching.delete(i);
     }
@@ -101,14 +102,15 @@ export function createLoader(seq, onFrame) {
 
   return {
     frames,
+    seq,
     async start() {
       if (started || !n) return;
       started = true;
       ext = seq.ext || await pickFormat();
-      await Promise.all([fetchFrame(0), fetchFrame(n - 1)]);
-      const seen = new Set([0, n - 1]);
+      await Promise.all([fetchFrame(first), fetchFrame(n - 1)]);
+      const seen = new Set([first, n - 1]);
       for (const step of [8, 4, 1]) {
-        for (let i = 0; i < n; i += step) if (!seen.has(i) && allowed(i)) { seen.add(i); queue.push(i); }
+        for (let i = first; i < n; i += step) if (!seen.has(i) && allowed(i)) { seen.add(i); queue.push(i); }
       }
       pump();
       document.addEventListener('visibilitychange', pump);
