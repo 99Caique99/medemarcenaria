@@ -49,3 +49,7 @@
 }
 .btn-gold { background: rgba(249, 228, 183, 0.92); color: var(--c-ink-muted); border-color: var(--c-accent-soft); box-shadow: 0 0 20px rgba(249, 228, 183, 0.3); }
 @media (hover: hover) { .btn-gold:hover { background: #fff; } }
+
+/* Botões de contato com a logo do WhatsApp / Instagram (pedido do Caíque) */
+.btn-with-icon::after { display: none; }
+.btn-icon { width: 1.25rem; height: 1.25rem; flex: none; }

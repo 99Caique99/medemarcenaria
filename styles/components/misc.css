@@ -1,17 +1,22 @@
-/* Abertura (só na primeira visita da sessão): CSS puro, não espera o JS. Total 1.8s. */
+/* Abertura com a marca, em toda visita: CSS puro, não espera o JS. Total ≈ 2,6 s. */
 .intro-curtain { display: none; }
 .motion.intro .intro-curtain {
-  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; align-content: center; gap: 1.5rem;
   background: var(--c-bg);
-  animation: curtain-up 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.5s both;
+  animation: curtain-up 1.1s cubic-bezier(0.76, 0, 0.24, 1) 1.5s both;
 }
-.intro-logo { width: 120px; height: auto; }
-.motion.intro .intro-logo { animation: logo-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.motion.intro [data-hero-image] { animation: hero-zoom 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
-.motion.intro [data-hero-fade] { animation: fade-in 0.6s ease-out 1.05s both; }
-.motion.intro .hero-title:not(.is-split) { animation: fade-in 0.5s ease-out 1.1s both; }
+.motion.intro .intro-curtain::after {
+  content: ""; width: 7rem; height: 1px; background: linear-gradient(to right, transparent, #cba26b, #f9e4b7, #cba26b, transparent);
+  animation: line-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+.intro-logo { width: 170px; height: auto; }
+.motion.intro .intro-logo { animation: logo-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+.motion.intro [data-hero-image] { animation: hero-zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both; }
+.motion.intro [data-hero-fade] { animation: fade-in 0.7s ease-out 2.1s both; }
+.motion.intro .hero-title:not(.is-split) { animation: fade-in 0.7s ease-out 2s both; }
 @keyframes curtain-up { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-@keyframes logo-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes logo-in { from { opacity: 0; transform: translateY(12px) scale(0.96); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes line-in { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes hero-zoom { from { transform: scale(1.12); } to { transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
