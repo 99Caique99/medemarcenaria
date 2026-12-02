@@ -15,15 +15,29 @@ initVideo();
 initTestimonials();
 initFloatingCta();
 
+async function sceneOnly() {
+  const { initScene } = await import('./scenes/wardrobe/index.js');
+  try {
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+    gsap.registerPlugin(ScrollTrigger);
+    root.classList.add('scene-js');
+    initScene({ motion: true, gsap, ScrollTrigger });
+  } catch (err) {
+    initScene({ motion: false });
+  }
+}
+
 function afterFirstPaint(fn) {
   requestAnimationFrame(() => requestAnimationFrame(fn));
 }
 
 afterFirstPaint(async () => {
   if (reduced) {
+    // "Reduzir movimento" ligado (no Windows: Efeitos de animação desligado): sem abertura e sem
+    // efeitos decorativos, mas a cena do guarda-roupa continua tocando, porque só se move quando a
+    // própria pessoa rola a página.
     root.classList.remove('intro', 'motion');
-    const { initScene } = await import('./scenes/wardrobe/index.js');
-    initScene({ motion: false });
+    await sceneOnly();
     return;
   }
   try {
@@ -33,7 +47,6 @@ afterFirstPaint(async () => {
     // Sem motion: tudo continua visível e a cena vira foto parada.
     root.classList.remove('intro', 'motion');
     console.warn('[mede] motion indisponível', err);
-    const { initScene } = await import('./scenes/wardrobe/index.js');
-    initScene({ motion: false });
+    await sceneOnly();
   }
 });

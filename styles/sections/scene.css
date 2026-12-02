@@ -9,10 +9,10 @@
 .scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; margin-inline: auto; max-width: 2400px; display: none; }
 .scene-shade { position: absolute; inset: 0; background: var(--c-bg-dark); opacity: 0; pointer-events: none; }
 /* Com o player ativo: seção alta e conteúdo preso no topo (sticky reserva a altura desde o primeiro paint) */
-.motion .scene { height: 900svh; }
-.motion .scene-sticky { position: sticky; top: 0; }
+.motion .scene, .scene-js .scene { height: 900svh; }
+.motion .scene-sticky, .scene-js .scene-sticky { position: sticky; top: 0; }
 /* Celular: sem a cena do guarda-roupa (pedido do Caíque). Nada é baixado nem animado. */
-@media (max-width: 950px) { .scene { display: none; } }
+@media (max-width: 950px) and (pointer: coarse) { .scene { display: none; } }
 .scene.is-playing .scene-canvas { display: block; }
 .scene.is-playing .scene-still { opacity: 0; transition: opacity 0.6s var(--ease-out); }
 .scene.is-fallback { height: 100svh; }

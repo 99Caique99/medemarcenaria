@@ -12,4 +12,4 @@ export const PRELOAD_MARGIN = window.matchMedia('(pointer: coarse)').matches ? '
 // no toque o scroll nativo já tem inércia: suavização curta para a cena responder ao dedo
 export const SCRUB = window.matchMedia('(pointer: coarse)').matches ? 0.25 : 1.6;
 // mesma regra do CSS (styles/sections/scene.css): no celular a cena não existe
-export const PHONE_QUERY = '(max-width: 950px)';
+export const PHONE_QUERY = '(max-width: 950px) and (pointer: coarse)';
