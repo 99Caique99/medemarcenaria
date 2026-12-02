@@ -66,7 +66,7 @@ direita, deslocada) → Diferenciais (lista editorial) → Depoimentos → Conta
 ## Cena do guarda-roupa
 
 - Técnica: sequência renderizada em Cycles e tocada num `<canvas>` 2D pelo scroll, com crossfade
-  entre quadros vizinhos. Sem bibliotecas 3D. A seção tem altura de 1000svh, com uma curva de ritmo que dá mais rolagem aos primeiros quadros (no celular a cena não existe; antes: 350svh em
+  entre quadros vizinhos. Sem bibliotecas 3D. A seção tem altura de 900svh, com uma curva de ritmo que dá mais rolagem aos primeiros quadros (no celular a cena não existe; antes: 350svh em
   pé) e um container `position: sticky`; isso reserva o espaço desde o primeiro paint (CLS 0) sem
   depender do pin do ScrollTrigger.
 - Móvel: 2600 × 2000 × 600 mm, caixa 18 mm, fundo 6 mm, gavetas 15 mm, rodapé recuado 100/50 mm,

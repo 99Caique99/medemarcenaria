@@ -3,9 +3,7 @@
 import frames from './frames.json';
 
 export const SEQUENCES = {
-  // first: a cena começa no quadro 34 (peças soltas no estúdio, plano aberto). Os quadros 1–33
-  // (luz acendendo, close na madeira e câmera atravessando o móvel) ficaram esquisitos e saíram.
-  desktop: { path: '/scene/desktop/', count: frames.desktop || 0, first: 33, v: frames.v, width: 1600, height: 900 },
+  desktop: { path: '/scene/desktop/', count: frames.desktop || 0, v: frames.v, width: 1600, height: 900 },
   mobile: { path: '/scene/mobile/', count: frames.mobile || 0, v: frames.v, width: 540, height: 960, ext: 'webp', keepAll: true },
 };
 export const PORTRAIT_QUERY = '(orientation: portrait) and (max-width: 900px)';

@@ -6,11 +6,20 @@ import { createPlayer } from './player.js';
 
 const COARSE = window.matchMedia('(pointer: coarse)').matches;
 
-// Ritmo: o primeiro quadro fica parado enquanto a cena aparece (fade do escuro), depois a
-// montagem acompanha a rolagem com começo e fim suaves.
+// Ritmo da rolagem -> quadro. Os primeiros quadros (luz acendendo, macro e o recuo da câmera)
+// mudam muito de um quadro para o outro; por isso recebem mais rolagem e a entrada fica suave.
+const PACE = [[0, 0], [0.14, 0.06], [0.40, 0.25], [1, 1]];
 function pace(t) {
-  const k = Math.max(0, Math.min(1, (t - 0.06) / 0.94));
-  return k * k * (3 - 2 * k) * 0.35 + k * 0.65;
+  for (let i = 1; i < PACE.length; i++) {
+    const [x0, y0] = PACE[i - 1];
+    const [x1, y1] = PACE[i];
+    if (t <= x1) {
+      const k = (t - x0) / (x1 - x0);
+      const e = k * k * (3 - 2 * k);           // suaviza as emendas entre os trechos
+      return y0 + (y1 - y0) * (k * 0.6 + e * 0.4);
+    }
+  }
+  return 1;
 }
 
 export function initScene({ motion, gsap, ScrollTrigger } = {}) {
@@ -88,14 +97,7 @@ export function initScene({ motion, gsap, ScrollTrigger } = {}) {
     scrub: SCRUB,
     // celular: a montagem só avança; montado, fica montado ao rolar para cima (pedido do Caíque).
     // computador: monta e desmonta com a rolagem.
-    onUpdate(self) {
-      const seq = loader?.seq;
-      const n = seq?.count || 1;
-      const f0 = (seq?.first || 0) / Math.max(1, n - 1);
-      const p = f0 + pace(self.progress) * (1 - f0);
-      progress = COARSE ? Math.max(progress, p) : p;
-      request();
-    },
+    onUpdate(self) { const p = pace(self.progress); progress = COARSE ? Math.max(progress, p) : p; request(); },
   });
   // O pin solta: a imagem escurece levemente enquanto a próxima seção sobe.
   gsap.fromTo(shade, { opacity: 0 }, {
@@ -103,11 +105,6 @@ export function initScene({ motion, gsap, ScrollTrigger } = {}) {
     scrollTrigger: { trigger: section, start: 'bottom 120%', end: 'bottom top', scrub: true },
   });
   // O hero escurece enquanto a cena entra.
-  // Entrada: a imagem nasce do escuro enquanto a seção sobe (sem corte seco).
-  gsap.fromTo(canvas, { opacity: 0 }, {
-    opacity: 1, ease: 'power1.inOut',
-    scrollTrigger: { trigger: section, start: 'top 85%', end: 'top -15%', scrub: true },
-  });
   const heroShade = document.querySelector('.hero-shade');
   if (heroShade) {
     gsap.fromTo(heroShade, { opacity: 0 }, {
