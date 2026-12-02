@@ -8,7 +8,6 @@ import { initRevealLines } from './reveal-lines.js';
 import { initRevealImages } from './reveal-image.js';
 import { initParallax } from './parallax.js';
 import { initWordReveal } from './word-reveal.js';
-import { initBgShift } from './bg-shift.js';
 import { initAnchors } from './anchors.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -34,7 +33,6 @@ export async function initMotion() {
     initRevealImages(gsap);
     initParallax(gsap);
     initWordReveal(gsap, SplitText);
-    initBgShift(gsap);
   });
 
   const { initScene } = await import('../scenes/wardrobe/index.js');
