@@ -6,6 +6,22 @@ import { createPlayer } from './player.js';
 
 const COARSE = window.matchMedia('(pointer: coarse)').matches;
 
+// Ritmo da rolagem -> quadro. Os primeiros quadros (luz acendendo, macro e o recuo da câmera)
+// mudam muito de um quadro para o outro; por isso recebem mais rolagem e a entrada fica suave.
+const PACE = [[0, 0], [0.14, 0.06], [0.40, 0.25], [1, 1]];
+function pace(t) {
+  for (let i = 1; i < PACE.length; i++) {
+    const [x0, y0] = PACE[i - 1];
+    const [x1, y1] = PACE[i];
+    if (t <= x1) {
+      const k = (t - x0) / (x1 - x0);
+      const e = k * k * (3 - 2 * k);           // suaviza as emendas entre os trechos
+      return y0 + (y1 - y0) * (k * 0.6 + e * 0.4);
+    }
+  }
+  return 1;
+}
+
 export function initScene({ motion, gsap, ScrollTrigger } = {}) {
   const section = document.querySelector('[data-scene]');
   if (!section || window.matchMedia(PHONE_QUERY).matches) return () => {};
@@ -81,7 +97,7 @@ export function initScene({ motion, gsap, ScrollTrigger } = {}) {
     scrub: SCRUB,
     // celular: a montagem só avança; montado, fica montado ao rolar para cima (pedido do Caíque).
     // computador: monta e desmonta com a rolagem.
-    onUpdate(self) { progress = COARSE ? Math.max(progress, self.progress) : self.progress; request(); },
+    onUpdate(self) { const p = pace(self.progress); progress = COARSE ? Math.max(progress, p) : p; request(); },
   });
   // O pin solta: a imagem escurece levemente enquanto a próxima seção sobe.
   gsap.fromTo(shade, { opacity: 0 }, {

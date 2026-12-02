@@ -27,6 +27,7 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080]]) {
   const handles = await page.$$('main > section, footer');
   for (const [i, el] of handles.entries()) {
     const name = await el.evaluate((e) => e.id || e.className.split(' ')[0]);
+    if (!(await el.isVisible())) continue;
     await el.scrollIntoViewIfNeeded();
     await page.waitForTimeout(150);
     await el.screenshot({ path: `${out}/${w}-${String(i).padStart(2, '0')}-${name}.png` }).catch(() => {});
