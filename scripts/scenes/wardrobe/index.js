@@ -90,9 +90,9 @@ export function initScene({ motion, gsap, ScrollTrigger } = {}) {
 
   window.addEventListener('resize', () => { player.resize(); request(); }, { passive: true });
 
-  // Relógio próprio: toca enquanto ao menos metade da seção está na tela; sai da tela, pausa
-  // (e continua de onde parou na volta). Terminou, fica montado no último quadro.
-  // Se o quadro da vez ainda não chegou, espera um pouco por ele em vez de pular.
+  // Relógio próprio: começa quando metade da seção aparece e vai até o fim mesmo se a pessoa
+  // rolar para a próxima dobra (pedido do Caíque); terminou, fica montado no último quadro.
+  // Na tela, se o quadro da vez ainda não chegou, espera um pouco por ele em vez de pular.
   let t = 0;
   let playing = false;
   let clock = 0;
@@ -106,15 +106,17 @@ export function initScene({ motion, gsap, ScrollTrigger } = {}) {
     const n = loader?.frames.length || 0;
     const want = Math.round(pace(Math.min(1, t + dt / DURATION)) * (n - 1));
     const ready = n && loader.nearest(want) >= 0 && Math.abs(loader.nearest(want) - want) <= 1;
-    if (ready || waited > 0.5) { t = Math.min(1, t + dt / DURATION); waited = 0; } else waited += dt;
+    if (!active || ready || waited > 0.5) { t = Math.min(1, t + dt / DURATION); waited = 0; } else waited += dt;
     progress = pace(t);
     request();
     if (t < 1) clock = requestAnimationFrame(tick);
   };
   new IntersectionObserver(([e]) => {
-    playing = e.isIntersecting;
-    if (playing && !near) { near = true; loader?.start(); }
-    if (playing && !clock && t < 1) { last = 0; clock = requestAnimationFrame(tick); }
+    if (!e.isIntersecting || playing) return;
+    playing = true;
+    if (!near) { near = true; loader?.start(); }
+    last = 0;
+    clock = requestAnimationFrame(tick);
   }, { threshold: 0.5 }).observe(section);
 
   // A seção vai embora: a imagem escurece levemente enquanto a próxima sobe.
