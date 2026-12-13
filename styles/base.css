@@ -1,5 +1,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--header-h); }
+/* Nada pode passar da largura da tela (as entradas em zigue-zague começam deslocadas para os lados).
+   No celular, conteúdo mais largo faz o navegador alargar a página e ela "anda" para os lados. */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html { overflow-x: clip; } }
+main > section:not(.scene), .site-footer { overflow-x: clip; }
 html:not(.motion) { scroll-behavior: smooth; }
 body {
   margin: 0;
