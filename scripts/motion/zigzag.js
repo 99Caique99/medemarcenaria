@@ -18,7 +18,7 @@ export function initZigzag(gsap) {
       gsap.from(el, {
         x: (i % 2 ? 1 : -1) * Math.min(80, window.innerWidth * 0.18),
         autoAlpha: 0, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        scrollTrigger: { trigger: el, start: 'top 98%', once: true },
       });
     });
   });

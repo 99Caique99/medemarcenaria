@@ -30,11 +30,11 @@ export function createPlayer(canvas) {
     const n = loader.frames.length;
     if (!n) return false;
     const f = Math.max(0, Math.min(1, progress)) * (n - 1);
-    // celular: quadro mais próximo, sem crossfade (uma só pintura por quadro; o dobro de fluidez
-    // com CPU lenta). Computador: crossfade entre vizinhos.
-    let a = COARSE ? Math.round(f) : Math.floor(f);
+    // crossfade entre vizinhos (no celular são só 55 quadros: sem a mistura, tocando sozinha,
+    // a montagem pularia de quadro em quadro)
+    let a = Math.floor(f);
     let b = Math.min(n - 1, a + 1);
-    let mix = COARSE ? 0 : f - a;
+    let mix = f - a;
     loader.setFocus?.(Math.round(f));
     const ia = loader.nearest(a);
     if (ia < 0) return false;

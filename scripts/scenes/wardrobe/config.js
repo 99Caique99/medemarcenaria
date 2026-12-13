@@ -11,5 +11,3 @@ export const PORTRAIT_QUERY = '(orientation: portrait) and (max-width: 900px)';
 export const PRELOAD_MARGIN = window.matchMedia('(pointer: coarse)').matches ? '600% 0px' : '200% 0px';
 // duração da montagem tocando sozinha (segundos)
 export const DURATION = 9;
-// mesma regra do CSS (styles/sections/scene.css): no celular a cena não existe
-export const PHONE_QUERY = '(max-width: 950px) and (pointer: coarse)';
