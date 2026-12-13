@@ -21,12 +21,13 @@ const LOCK = 'content-lock.json';
 
 // Exceções permitidas pelo §2.1 (atributos técnicos) e pelo §12 (acessibilidade).
 const ALLOWED = {
-  textsAdded: ['Pular para o conteúdo'],
+  textsAdded: ['Pular para o conteúdo', 'Política de privacidade'],
   ariaAdded: ['Pausar vídeo', 'Reproduzir vídeo'],
   // o botão flutuante original só tinha ícone; agora mostra o texto "Orçamento" (label visível)
   ariaRemoved: ['Falar no WhatsApp'],
   // nova seção da cena (aria-hidden, sem texto) e logo da abertura
-  hrefAdded: ['#conteudo'],
+  // link do rodapé para a política de privacidade (pedido do Lucas, 11/12/2026)
+  hrefAdded: ['#conteudo', '/privacidade'],
   srcAdded: [/^scene\/still\//, /^img\/logo-280\.webp$/],
 };
 

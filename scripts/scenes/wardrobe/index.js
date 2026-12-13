@@ -1,13 +1,13 @@
-// Cena do guarda-roupa: sequência renderizada tocada pelo scroll num canvas 2D.
+// Cena do guarda-roupa: sequência renderizada tocada sozinha (como vídeo) num canvas 2D.
+// Começa quando a seção aparece na tela, não depende de scroll e não prende a página:
+// quem quiser segue rolando; quem parar vê a montagem até o fim (pedido do Caíque, 13/12).
 // Sem motion (reduced-motion, sem JS, erro): foto parada do quadro final.
-import { SEQUENCES, PORTRAIT_QUERY, PRELOAD_MARGIN, SCRUB, PHONE_QUERY } from './config.js';
+import { SEQUENCES, PORTRAIT_QUERY, PRELOAD_MARGIN, PHONE_QUERY, DURATION } from './config.js';
 import { createLoader } from './loader.js';
 import { createPlayer } from './player.js';
 
-const COARSE = window.matchMedia('(pointer: coarse)').matches;
-
-// Ritmo da rolagem -> quadro. Os primeiros quadros (luz acendendo, macro e o recuo da câmera)
-// mudam muito de um quadro para o outro; por isso recebem mais rolagem e a entrada fica suave.
+// Ritmo tempo -> quadro. Os primeiros quadros (luz acendendo, macro e o recuo da câmera)
+// mudam muito de um quadro para o outro; por isso recebem mais tempo e a entrada fica suave.
 const PACE = [[0, 0], [0.14, 0.06], [0.40, 0.25], [1, 1]];
 function pace(t) {
   for (let i = 1; i < PACE.length; i++) {
@@ -90,19 +90,39 @@ export function initScene({ motion, gsap, ScrollTrigger } = {}) {
 
   window.addEventListener('resize', () => { player.resize(); request(); }, { passive: true });
 
-  ScrollTrigger.create({
-    trigger: section,
-    start: 'top top',
-    end: 'bottom bottom',
-    scrub: SCRUB,
-    // celular: a montagem só avança; montado, fica montado ao rolar para cima (pedido do Caíque).
-    // computador: monta e desmonta com a rolagem.
-    onUpdate(self) { const p = pace(self.progress); progress = COARSE ? Math.max(progress, p) : p; request(); },
-  });
-  // O pin solta: a imagem escurece levemente enquanto a próxima seção sobe.
+  // Relógio próprio: começa quando metade da seção aparece e vai até o fim mesmo se a pessoa
+  // rolar para a próxima dobra (pedido do Caíque); terminou, fica montado no último quadro.
+  // Na tela, se o quadro da vez ainda não chegou, espera um pouco por ele em vez de pular.
+  let t = 0;
+  let playing = false;
+  let clock = 0;
+  let last = 0;
+  let waited = 0;
+  const tick = (now) => {
+    clock = 0;
+    if (!playing || t >= 1) return;
+    const dt = Math.min(0.1, (now - (last || now)) / 1000);
+    last = now;
+    const n = loader?.frames.length || 0;
+    const want = Math.round(pace(Math.min(1, t + dt / DURATION)) * (n - 1));
+    const ready = n && loader.nearest(want) >= 0 && Math.abs(loader.nearest(want) - want) <= 1;
+    if (!active || ready || waited > 0.5) { t = Math.min(1, t + dt / DURATION); waited = 0; } else waited += dt;
+    progress = pace(t);
+    request();
+    if (t < 1) clock = requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || playing) return;
+    playing = true;
+    if (!near) { near = true; loader?.start(); }
+    last = 0;
+    clock = requestAnimationFrame(tick);
+  }, { threshold: 0.5 }).observe(section);
+
+  // A seção vai embora: a imagem escurece levemente enquanto a próxima sobe.
   gsap.fromTo(shade, { opacity: 0 }, {
     opacity: 0.55, ease: 'none',
-    scrollTrigger: { trigger: section, start: 'bottom 120%', end: 'bottom top', scrub: true },
+    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true },
   });
   // O hero escurece enquanto a cena entra.
   const heroShade = document.querySelector('.hero-shade');
