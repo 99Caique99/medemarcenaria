@@ -2,7 +2,7 @@
 // Começa quando a seção aparece na tela, não depende de scroll e não prende a página:
 // quem quiser segue rolando; quem parar vê a montagem até o fim (pedido do Caíque, 13/12).
 // Sem motion (reduced-motion, sem JS, erro): foto parada do quadro final.
-import { SEQUENCES, PORTRAIT_QUERY, PRELOAD_MARGIN, DURATION } from './config.js';
+import { SEQUENCES, PORTRAIT_QUERY, PRELOAD_MARGIN, PHONE_QUERY, DURATION } from './config.js';
 import { createLoader } from './loader.js';
 import { createPlayer } from './player.js';
 
@@ -24,7 +24,7 @@ function pace(t) {
 
 export function initScene({ motion, gsap, ScrollTrigger } = {}) {
   const section = document.querySelector('[data-scene]');
-  if (!section) return () => {};
+  if (!section || window.matchMedia(PHONE_QUERY).matches) return () => {};
   const canvas = section.querySelector('[data-scene-canvas]');
   const shade = section.querySelector('[data-scene-shade]');
 
