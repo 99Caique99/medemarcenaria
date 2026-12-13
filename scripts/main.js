@@ -5,10 +5,14 @@ import { initMenu } from './components/menu.js';
 import { initVideo } from './components/video.js';
 import { initTestimonials } from './components/testimonials.js';
 import { initFloatingCta } from './components/floating-cta.js';
+import { initWhatsAppLinks } from './lib/origem.js';
+import { initIntroSkip } from './motion/intro-skip.js';
 
 const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+initWhatsAppLinks();
+initIntroSkip();
 initHeader();
 initMenu();
 initVideo();
