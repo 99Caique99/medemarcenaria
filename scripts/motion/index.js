@@ -9,6 +9,7 @@ import { initRevealImages } from './reveal-image.js';
 import { initParallax } from './parallax.js';
 import { initWordReveal } from './word-reveal.js';
 import { initAnchors } from './anchors.js';
+import { initZigzag } from './zigzag.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -33,6 +34,7 @@ export async function initMotion() {
     initRevealImages(gsap);
     initParallax(gsap);
     initWordReveal(gsap, SplitText);
+    initZigzag(gsap);
   });
 
   const { initScene } = await import('../scenes/wardrobe/index.js');
