@@ -125,3 +125,11 @@
   .footer-grid > :first-child { text-align: left; }
   .footer-grid > :last-child { text-align: right; }
 }
+
+/* Celular: textos centralizados em todas as seções (pedido do Caíque, 13/12) */
+@media (max-width: 767px) {
+  .split-copy { align-items: center; text-align: center; }
+  .split-copy .actions { justify-content: center; }
+  .feature { align-items: center; text-align: center; }
+  .feature::before { left: 50%; transform: translateX(-50%); }
+}
